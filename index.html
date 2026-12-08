@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeMaster Pro — PC Typing Speed & Mechanical Keyboard Trainer</title>
+    <style>
+        /* ==========================================================================
+           1. CSS VARIABLES & RESET
+           ========================================================================== */
+        :root {
+            --bg-main: #0d1117;
+            --bg-surface: #161b22;
+            --bg-surface-glass: rgba(22, 27, 34, 0.78);
+            --bg-elevated: #21262d;
+            --border-subtle: rgba(240, 246, 252, 0.08);
+            --border-strong: rgba(240, 246, 252, 0.16);
+
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --text-muted: #484f58;
+
+            --accent-cyan: #06b6d4;
+            --accent-cyan-glow: rgba(6, 182, 212, 0.35);
+            --accent-amber: #f59e0b;
+            --accent-emerald: #10b981;
+            --accent-emerald-bg: rgba(16, 185, 129, 0.14);
+            --accent-coral: #ef4444;
+            --accent-coral-bg: rgba(239, 68, 68, 0.18);
+
+            /* Finger Zone Colors */
+            --f-l-pinky: #ec4899;
+            --f-l-ring: #f59e0b;
+            --f-l-middle: #10b981;
+            --f-l-index: #06b6d4;
+            --f-thumb: #8b5cf6;
+            --f-r-index: #3b82f6;
+            --f-r-middle: #10b981;
+            --f-r-ring: #f59e0b;
+            --f-r-pinky: #ec4899;
+
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.07) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.06) 0%, transparent 45%);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 32px;
+            overflow-x: hidden;
+        }
+
+        /* ==========================================================================
+           2. HEADER & CONTROLS BAR
+           ========================================================================== */
+        .app-shell {
+            width: 100%;
+            max-width: 1180px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            flex: 1;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 12px 20px;
+            background: var(--bg-surface-glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-cyan), #3b82f6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 18px var(--accent-cyan-glow);
+        }
+
+        .brand-text h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: var(--text-primary);
+        }
+
+        .brand-text span {
+            font-size: 0.72rem;
+            color: var(--accent-cyan);
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .controls-bar {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .pill-group {
+            display: flex;
+            align-items: center;
+            background: rgba(13, 17, 23, 0.7);
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            gap: 2px;
+        }
+
+        .pill-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .pill-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .pill-btn.active {
+            background: var(--bg-elevated);
+            color: var(--accent-cyan);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        }
+
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(13, 17, 23, 0.7);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .icon-btn:hover {
+            color: var(--text-primary);
+            border-color: var(--border-strong);
+        }
+
+        .icon-btn.active {
+            color: var(--accent-emerald);
+            border-color: rgba(16, 185, 129, 0.4);
+            background: rgba(16, 185, 129, 0.08);
+        }
+
+        .icon-btn svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        /* ==========================================================================
+           3. LIVE HUD & CAPS LOCK WARNING
+           ========================================================================== */
+        .hud-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .hud-card {
+            background: var(--bg-surface-glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 14px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hud-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--card-accent, var(--accent-cyan)), transparent);
+            opacity: 0.6;
+        }
+
+        .hud-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-secondary);
+            font-weight: 700;
+        }
+
+        .hud-value {
+            font-family: var(--font-mono);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.1;
+        }
+
+        .hud-card.wpm { --card-accent: var(--accent-cyan); }
+        .hud-card.wpm .hud-value { color: var(--accent-cyan); }
+
+        .hud-card.acc { --card-accent: var(--accent-emerald); }
+        .hud-card.acc .hud-value { color: var(--accent-emerald); }
+
+        .hud-card.time { --card-accent: var(--accent-amber); }
+        .hud-card.time .hud-value { color: var(--accent-amber); }
+
+        .hud-card.err { --card-accent: var(--accent-coral); }
+        .hud-card.err .hud-value { color: var(--accent-coral); }
+
+        .status-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 28px;
+            padding: 0 4px;
+        }
+
+        .caps-warning {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            color: var(--accent-amber);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            opacity: 0;
+            transform: translateY(-4px);
+            transition: all 0.2s ease;
+            pointer-events: none;
+        }
+
+        .caps-warning.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .shortcut-hint {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .kbd-badge {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            padding: 2px 6px;
+            border-radius: 5px;
+            margin-right: 4px;
+        }
+
+        /* ==========================================================================
+           4. TYPING ARENA
+           ========================================================================== */
+        .typing-arena {
+            position: relative;
+            background: var(--bg-surface-glass);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 28px 34px;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+            transition: border-color 0.2s ease;
+            cursor: text;
+        }
+
+        .typing-arena.focused {
+            border-color: rgba(6, 182, 212, 0.35);
+        }
+
+        .typing-viewport {
+            position: relative;
+            height: 138px; /* Exactly 3 lines of 46px line-height */
+            overflow: hidden;
+            mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+        }
+
+        .typing-content {
+            position: relative;
+            font-family: var(--font-mono);
+            font-size: 1.65rem;
+            line-height: 46px;
+            letter-spacing: 0.4px;
+            color: var(--text-muted);
+            white-space: pre-wrap;
+            word-break: break-word;
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .char {
+            position: relative;
+            border-radius: 3px;
+            transition: color 0.06s ease;
+        }
+
+        .char.correct {
+            color: var(--accent-emerald);
+        }
+
+        .char.incorrect {
+            color: var(--accent-coral);
+            background-color: var(--accent-coral-bg);
+            border-bottom: 2px solid var(--accent-coral);
+        }
+
+        .char.current {
+            color: var(--text-primary);
+        }
+
+        /* Smooth Animated Caret */
+        #typing-caret {
+            position: absolute;
+            top: 7px;
+            left: 0;
+            width: 3px;
+            height: 32px;
+            background-color: var(--accent-cyan);
+            border-radius: 2px;
+            box-shadow: 0 0 12px var(--accent-cyan);
+            pointer-events: none;
+            transition: left 0.07s ease-out, top 0.12s ease-out;
+            animation: caretBlink 1s infinite;
+            z-index: 5;
+        }
+
+        #typing-caret.typing {
+            animation: none;
+            opacity: 1;
+        }
+
+        @keyframes caretBlink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0.15; }
+        }
+
+        .start-prompt-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 18px;
+            font-size: 0.75rem;
+            font-family: var(--font-mono);
+            color: var(--accent-cyan);
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            padding: 3px 10px;
+            border-radius: 999px;
+            transition: opacity 0.25s ease;
+        }
+
+        .start-prompt-badge.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* ==========================================================================
+           5. INTERACTIVE PC QWERTY KEYBOARD
+           ========================================================================== */
+        .keyboard-wrapper {
+            background: linear-gradient(180deg, #161b22 0%, #0f131a 100%);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px 22px;
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .kb-row {
+            display: flex;
+            gap: 7px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .key {
+            position: relative;
+            height: 50px;
+            flex: 1;
+            min-width: 44px;
+            background: linear-gradient(180deg, #242b35 0%, #1b2028 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 4px solid #0b0e14;
+            border-radius: 9px;
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+            transition: transform 0.05s ease, box-shadow 0.05s ease, background 0.1s ease, border-color 0.1s ease, color 0.1s ease;
+            overflow: hidden;
+        }
+
+        .key .sub-label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            position: absolute;
+            top: 4px;
+            left: 7px;
+        }
+
+        .key .main-label {
+            margin-top: 4px;
+        }
+
+        .key.single-label .main-label {
+            margin-top: 0;
+        }
+
+        /* Special Key Widths */
+        .key.w-15 { flex: 1.5; }
+        .key.w-175 { flex: 1.8; }
+        .key.w-20 { flex: 2.1; }
+        .key.w-225 { flex: 2.4; }
+        .key.w-275 { flex: 2.8; }
+        .key.w-space { flex: 6.5; }
+
+        /* Home row tactile bumps on F and J */
+        .key[data-code="KeyF"]::after,
+        .key[data-code="KeyJ"]::after {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            width: 12px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 2px;
+        }
+
+        /* Finger Zone Color Coding (when toggled ON) */
+        .keyboard-wrapper.finger-zones .key[data-finger="l-pinky"] { border-top: 2px solid var(--f-l-pinky); }
+        .keyboard-wrapper.finger-zones .key[data-finger="l-ring"] { border-top: 2px solid var(--f-l-ring); }
+        .keyboard-wrapper.finger-zones .key[data-finger="l-middle"] { border-top: 2px solid var(--f-l-middle); }
+        .keyboard-wrapper.finger-zones .key[data-finger="l-index"] { border-top: 2px solid var(--f-l-index); }
+        .keyboard-wrapper.finger-zones .key[data-finger="thumb"] { border-top: 2px solid var(--f-thumb); }
+        .keyboard-wrapper.finger-zones .key[data-finger="r-index"] { border-top: 2px solid var(--f-r-index); }
+        .keyboard-wrapper.finger-zones .key[data-finger="r-middle"] { border-top: 2px solid var(--f-r-middle); }
+        .keyboard-wrapper.finger-zones .key[data-finger="r-ring"] { border-top: 2px solid var(--f-r-ring); }
+        .keyboard-wrapper.finger-zones .key[data-finger="r-pinky"] { border-top: 2px solid var(--f-r-pinky); }
+
+        /* Next Key Guide Highlight */
+        .key.next-key {
+            background: linear-gradient(180deg, rgba(6, 182, 212, 0.28) 0%, rgba(6, 182, 212, 0.12) 100%);
+            border-color: var(--accent-cyan);
+            color: #ffffff;
+            box-shadow: 0 0 16px rgba(6, 182, 212, 0.4), 0 3px 6px rgba(0, 0, 0, 0.45);
+        }
+
+        .key.next-shift {
+            background: linear-gradient(180deg, rgba(245, 158, 11, 0.25) 0%, rgba(245, 158, 11, 0.1) 100%);
+            border-color: var(--accent-amber);
+            color: var(--accent-amber);
+            box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+        }
+
+        /* Live Depressed States */
+        .key.pressed {
+            transform: translateY(3px);
+            border-bottom-width: 1px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+        }
+
+        .key.key-correct {
+            background: linear-gradient(180deg, #10b981 0%, #059669 100%) !important;
+            border-color: #34d399 !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.65) !important;
+        }
+
+        .key.key-wrong {
+            background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%) !important;
+            border-color: #f87171 !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.65) !important;
+        }
+
+        /* ==========================================================================
+           6. RESULTS DASHBOARD (OVERLAY / VIEW)
+           ========================================================================== */
+        .results-panel {
+            display: none;
+            flex-direction: column;
+            gap: 22px;
+            background: var(--bg-surface-glass);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-lg);
+            padding: 30px 36px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            animation: fadeInUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .results-panel.visible {
+            display: flex;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 16px;
+        }
+
+        .results-title h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .results-title p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 3px;
+        }
+
+        .pb-badge {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(245, 158, 11, 0.08));
+            border: 1px solid var(--accent-amber);
+            color: var(--accent-amber);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.25);
+        }
+
+        .pb-badge.visible {
+            display: inline-flex;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .results-stats-col {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .big-stat {
+            background: rgba(13, 17, 23, 0.65);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 18px 22px;
+        }
+
+        .big-stat .label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            font-weight: 700;
+        }
+
+        .big-stat .val {
+            font-family: var(--font-mono);
+            font-size: 3.1rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-top: 4px;
+        }
+
+        .big-stat.primary .val { color: var(--accent-cyan); }
+        .big-stat.secondary .val { color: var(--accent-emerald); }
+
+        .mini-stats-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .mini-stat {
+            background: rgba(13, 17, 23, 0.65);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+        }
+
+        .mini-stat .label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .mini-stat .val {
+            font-family: var(--font-mono);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-top: 4px;
+        }
+
+        .chart-container {
+            background: rgba(13, 17, 23, 0.65);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .chart-header span {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 14px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .legend-dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+
+        .canvas-wrap {
+            flex: 1;
+            min-height: 220px;
+            position: relative;
+        }
+
+        #results-chart {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        #chart-tooltip {
+            position: absolute;
+            pointer-events: none;
+            background: #0d1117;
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--text-primary);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            transition: opacity 0.12s ease;
+            z-index: 10;
+        }
+
+        .results-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 14px;
+            padding-top: 6px;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-cyan), #0284c7);
+            color: #ffffff;
+            box-shadow: 0 6px 20px var(--accent-cyan-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 26px rgba(6, 182, 212, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
+        }
+
+        .btn-secondary:hover {
+            background: #2b313a;
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           7. FOOTER & UTILITIES
+           ========================================================================== */
+        footer {
+            width: 100%;
+            max-width: 1180px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 14px;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive fallback for smaller desktop windows */
+        @media (max-width: 900px) {
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+            .hud-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .key {
+                height: 42px;
+                font-size: 0.72rem;
+                min-width: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-shell">
+        <!-- HEADER & MODE CONTROLS -->
+        <header>
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                        <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>TypeMaster Pro</h1>
+                    <span>PC Precision Speed Engine</span>
+                </div>
+            </div>
+
+            <div class="controls-bar">
+                <!-- Time Mode Selector -->
+                <div class="pill-group" id="time-modes" title="Select Test Duration">
+                    <button class="pill-btn" data-time="15">15s</button>
+                    <button class="pill-btn active" data-time="30">30s</button>
+                    <button class="pill-btn" data-time="60">60s</button>
+                    <button class="pill-btn" data-time="120">120s</button>
+                </div>
+
+                <!-- Content Mode Selector -->
+                <div class="pill-group" id="content-modes" title="Select Content Type">
+                    <button class="pill-btn active" data-mode="words">Words</button>
+                    <button class="pill-btn" data-mode="punctuation">Punctuation</button>
+                    <button class="pill-btn" data-mode="quotes">Quotes</button>
+                    <button class="pill-btn" data-mode="code">Code</button>
+                </div>
+
+                <!-- Sound Toggle -->
+                <button class="icon-btn active" id="btn-sound" title="Toggle Mechanical Keyboard Sound">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                    <span>Sound</span>
+                </button>
+
+                <!-- Finger Zones Toggle -->
+                <button class="icon-btn" id="btn-zones" title="Toggle Touch-Typing Finger Zones">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path>
+                        <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path>
+                        <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"></path>
+                        <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
+                    </svg>
+                    <span>Zones</span>
+                </button>
+
+                <!-- Restart Button -->
+                <button class="icon-btn" id="btn-restart" title="Restart Test (Esc)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                        <path d="M3 3v5h5"></path>
+                    </svg>
+                    <span>Restart</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN TEST WORKSPACE -->
+        <main id="test-workspace" style="display: flex; flex-direction: column; gap: 18px;">
+            <!-- LIVE HUD -->
+            <section class="hud-row">
+                <div class="hud-card wpm">
+                    <span class="hud-label">Live WPM</span>
+                    <span class="hud-value" id="hud-wpm">0</span>
+                </div>
+                <div class="hud-card acc">
+                    <span class="hud-label">Accuracy</span>
+                    <span class="hud-value" id="hud-acc">100%</span>
+                </div>
+                <div class="hud-card time">
+                    <span class="hud-label">Time Left</span>
+                    <span class="hud-value" id="hud-time">30s</span>
+                </div>
+                <div class="hud-card err">
+                    <span class="hud-label">Errors</span>
+                    <span class="hud-value" id="hud-err">0</span>
+                </div>
+            </section>
+
+            <!-- STATUS & CAPS LOCK STRIP -->
+            <div class="status-strip">
+                <div class="caps-warning" id="caps-warning">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    </svg>
+                    CAPS LOCK IS ON
+                </div>
+                <div class="shortcut-hint">
+                    <span><span class="kbd-badge">Esc</span> Quick Restart</span>
+                    <span><span class="kbd-badge">Backspace</span> Fix Typo</span>
+                </div>
+            </div>
+
+            <!-- TYPING ARENA -->
+            <section class="typing-arena focused" id="typing-arena">
+                <div class="typing-viewport" id="typing-viewport">
+                    <div class="typing-content" id="typing-content">
+                        <div id="typing-caret"></div>
+                        <div id="text-container"></div>
+                    </div>
+                </div>
+                <div class="start-prompt-badge" id="start-badge">Start typing to begin timer...</div>
+            </section>
+
+            <!-- INTERACTIVE PC QWERTY KEYBOARD -->
+            <section class="keyboard-wrapper" id="keyboard">
+                <!-- Row 1: Numbers -->
+                <div class="kb-row">
+                    <div class="key" data-code="Backquote" data-finger="l-pinky"><span class="sub-label">~</span><span class="main-label">`</span></div>
+                    <div class="key" data-code="Digit1" data-finger="l-pinky"><span class="sub-label">!</span><span class="main-label">1</span></div>
+                    <div class="key" data-code="Digit2" data-finger="l-ring"><span class="sub-label">@</span><span class="main-label">2</span></div>
+                    <div class="key" data-code="Digit3" data-finger="l-middle"><span class="sub-label">#</span><span class="main-label">3</span></div>
+                    <div class="key" data-code="Digit4" data-finger="l-index"><span class="sub-label">$</span><span class="main-label">4</span></div>
+                    <div class="key" data-code="Digit5" data-finger="l-index"><span class="sub-label">%</span><span class="main-label">5</span></div>
+                    <div class="key" data-code="Digit6" data-finger="r-index"><span class="sub-label">^</span><span class="main-label">6</span></div>
+                    <div class="key" data-code="Digit7" data-finger="r-index"><span class="sub-label">&amp;</span><span class="main-label">7</span></div>
+                    <div class="key" data-code="Digit8" data-finger="r-middle"><span class="sub-label">*</span><span class="main-label">8</span></div>
+                    <div class="key" data-code="Digit9" data-finger="r-ring"><span class="sub-label">(</span><span class="main-label">9</span></div>
+                    <div class="key" data-code="Digit0" data-finger="r-pinky"><span class="sub-label">)</span><span class="main-label">0</span></div>
+                    <div class="key" data-code="Minus" data-finger="r-pinky"><span class="sub-label">_</span><span class="main-label">-</span></div>
+                    <div class="key" data-code="Equal" data-finger="r-pinky"><span class="sub-label">+</span><span class="main-label">=</span></div>
+                    <div class="key w-20 single-label" data-code="Backspace" data-finger="r-pinky"><span class="main-label">Backspace</span></div>
+                </div>
+
+                <!-- Row 2: QWERTY -->
+                <div class="kb-row">
+                    <div class="key w-15 single-label" data-code="Tab" data-finger="l-pinky"><span class="main-label">Tab</span></div>
+                    <div class="key single-label" data-code="KeyQ" data-finger="l-pinky"><span class="main-label">Q</span></div>
+                    <div class="key single-label" data-code="KeyW" data-finger="l-ring"><span class="main-label">W</span></div>
+                    <div class="key single-label" data-code="KeyE" data-finger="l-middle"><span class="main-label">E</span></div>
+                    <div class="key single-label" data-code="KeyR" data-finger="l-index"><span class="main-label">R</span></div>
+                    <div class="key single-label" data-code="KeyT" data-finger="l-index"><span class="main-label">T</span></div>
+                    <div class="key single-label" data-code="KeyY" data-finger="r-index"><span class="main-label">Y</span></div>
+                    <div class="key single-label" data-code="KeyU" data-finger="r-index"><span class="main-label">U</span></div>
+                    <div class="key single-label" data-code="KeyI" data-finger="r-middle"><span class="main-label">I</span></div>
+                    <div class="key single-label" data-code="KeyO" data-finger="r-ring"><span class="main-label">O</span></div>
+                    <div class="key single-label" data-code="KeyP" data-finger="r-pinky"><span class="main-label">P</span></div>
+                    <div class="key" data-code="BracketLeft" data-finger="r-pinky"><span class="sub-label">{</span><span class="main-label">[</span></div>
+                    <div class="key" data-code="BracketRight" data-finger="r-pinky"><span class="sub-label">}</span><span class="main-label">]</span></div>
+                    <div class="key w-15" data-code="Backslash" data-finger="r-pinky"><span class="sub-label">|</span><span class="main-label">\</span></div>
+                </div>
+
+                <!-- Row 3: Home Row -->
+                <div class="kb-row">
+                    <div class="key w-175 single-label" data-code="CapsLock" data-finger="l-pinky"><span class="main-label">Caps</span></div>
+                    <div class="key single-label" data-code="KeyA" data-finger="l-pinky"><span class="main-label">A</span></div>
+                    <div class="key single-label" data-code="KeyS" data-finger="l-ring"><span class="main-label">S</span></div>
+                    <div class="key single-label" data-code="KeyD" data-finger="l-middle"><span class="main-label">D</span></div>
+                    <div class="key single-label" data-code="KeyF" data-finger="l-index"><span class="main-label">F</span></div>
+                    <div class="key single-label" data-code="KeyG" data-finger="l-index"><span class="main-label">G</span></div>
+                    <div class="key single-label" data-code="KeyH" data-finger="r-index"><span class="main-label">H</span></div>
+                    <div class="key single-label" data-code="KeyJ" data-finger="r-index"><span class="main-label">J</span></div>
+                    <div class="key single-label" data-code="KeyK" data-finger="r-middle"><span class="main-label">K</span></div>
+                    <div class="key single-label" data-code="KeyL" data-finger="r-ring"><span class="main-label">L</span></div>
+                    <div class="key" data-code="Semicolon" data-finger="r-pinky"><span class="sub-label">:</span><span class="main-label">;</span></div>
+                    <div class="key" data-code="Quote" data-finger="r-pinky"><span class="sub-label">"</span><span class="main-label">'</span></div>
+                    <div class="key w-225 single-label" data-code="Enter" data-finger="r-pinky"><span class="main-label">Enter</span></div>
+                </div>
+
+                <!-- Row 4: Bottom Row -->
+                <div class="kb-row">
+                    <div class="key w-225 single-label" data-code="ShiftLeft" data-finger="l-pinky"><span class="main-label">Shift</span></div>
+                    <div class="key single-label" data-code="KeyZ" data-finger="l-pinky"><span class="main-label">Z</span></div>
+                    <div class="key single-label" data-code="KeyX" data-finger="l-ring"><span class="main-label">X</span></div>
+                    <div class="key single-label" data-code="KeyC" data-finger="l-middle"><span class="main-label">C</span></div>
+                    <div class="key single-label" data-code="KeyV" data-finger="l-index"><span class="main-label">V</span></div>
+                    <div class="key single-label" data-code="KeyB" data-finger="l-index"><span class="main-label">B</span></div>
+                    <div class="key single-label" data-code="KeyN" data-finger="r-index"><span class="main-label">N</span></div>
+                    <div class="key single-label" data-code="KeyM" data-finger="r-index"><span class="main-label">M</span></div>
+                    <div class="key" data-code="Comma" data-finger="r-middle"><span class="sub-label">&lt;</span><span class="main-label">,</span></div>
+                    <div class="key" data-code="Period" data-finger="r-ring"><span class="sub-label">&gt;</span><span class="main-label">.</span></div>
+                    <div class="key" data-code="Slash" data-finger="r-pinky"><span class="sub-label">?</span><span class="main-label">/</span></div>
+                    <div class="key w-275 single-label" data-code="ShiftRight" data-finger="r-pinky"><span class="main-label">Shift</span></div>
+                </div>
+
+                <!-- Row 5: Spacebar Row -->
+                <div class="kb-row">
+                    <div class="key w-15 single-label" data-code="ControlLeft" data-finger="l-pinky"><span class="main-label">Ctrl</span></div>
+                    <div class="key single-label" data-code="MetaLeft" data-finger="thumb"><span class="main-label">Win</span></div>
+                    <div class="key w-15 single-label" data-code="AltLeft" data-finger="thumb"><span class="main-label">Alt</span></div>
+                    <div class="key w-space single-label" data-code="Space" data-finger="thumb"><span class="main-label">Space</span></div>
+                    <div class="key w-15 single-label" data-code="AltRight" data-finger="thumb"><span class="main-label">Alt</span></div>
+                    <div class="key single-label" data-code="ContextMenu" data-finger="r-pinky"><span class="main-label">Menu</span></div>
+                    <div class="key w-15 single-label" data-code="ControlRight" data-finger="r-pinky"><span class="main-label">Ctrl</span></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- RESULTS DASHBOARD -->
+        <section class="results-panel" id="results-panel">
+            <div class="results-header">
+                <div class="results-title">
+                    <h2>Session Complete</h2>
+                    <p id="res-subtitle">30s • Common English Words</p>
+                </div>
+                <div class="pb-badge" id="pb-badge">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                    </svg>
+                    NEW PERSONAL BEST!
+                </div>
+            </div>
+
+            <div class="results-grid">
+                <div class="results-stats-col">
+                    <div class="big-stat primary">
+                        <div class="label">Net WPM</div>
+                        <div class="val" id="res-wpm">0</div>
+                    </div>
+                    <div class="big-stat secondary">
+                        <div class="label">Accuracy</div>
+                        <div class="val" id="res-acc">100%</div>
+                    </div>
+                    <div class="mini-stats-row">
+                        <div class="mini-stat">
+                            <div class="label">Raw WPM</div>
+                            <div class="val" id="res-raw">0</div>
+                        </div>
+                        <div class="mini-stat">
+                            <div class="label">Personal Best</div>
+                            <div class="val" id="res-pb">0</div>
+                        </div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="label">Keystrokes (Correct / Error / Total)</div>
+                        <div class="val" id="res-chars" style="font-size: 1.05rem;">0 / 0 / 0</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <span>Performance Timeline</span>
+                        <div class="chart-legend">
+                            <span><i class="legend-dot" style="background: var(--accent-cyan);"></i>Net WPM</span>
+                            <span><i class="legend-dot" style="background: var(--accent-coral);"></i>Errors</span>
+                        </div>
+                    </div>
+                    <div class="canvas-wrap">
+                        <canvas id="results-chart"></canvas>
+                        <div id="chart-tooltip"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-actions">
+                <button class="btn-secondary" id="btn-play-again">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                        <path d="M3 3v5h5"></path>
+                    </svg>
+                    Play Again
+                </button>
+                <button class="btn-primary" id="btn-next-test">
+                    Next Test
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M5 12h14M12 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <span>TypeMaster Pro • Designed exclusively for Desktop &amp; Mechanical Keyboards</span>
+        <span>100% Client-Side • Accurate Standard 5-Char WPM Formula</span>
+    </footer>
+
+    <script>
+        /* ==========================================================================
+           1. WORD BANKS & CONTENT GENERATORS
+           ========================================================================== */
+        const WORD_BANK = [
+            "the", "be", "to", "of", "and", "a", "in", "that", "have", "it", "for", "not", "on", "with", "he", "as",
+            "you", "do", "at", "this", "but", "his", "by", "from", "they", "we", "say", "her", "she", "or", "an",
+            "will", "my", "one", "all", "would", "there", "their", "what", "so", "up", "out", "if", "about", "who",
+            "get", "which", "go", "me", "when", "make", "can", "like", "time", "no", "just", "him", "know", "take",
+            "people", "into", "year", "your", "good", "some", "could", "them", "see", "other", "than", "then", "now",
+            "look", "only", "come", "its", "over", "think", "also", "back", "after", "use", "two", "how", "our", "work",
+            "first", "well", "way", "even", "new", "want", "because", "any", "these", "give", "day", "most", "us",
+            "system", "program", "design", "modern", "speed", "keyboard", "precision", "focus", "future", "create",
+            "energy", "matrix", "stream", "signal", "logic", "memory", "screen", "window", "render", "engine", "build",
+            "fast", "clean", "sharp", "fluid", "motion", "rhythm", "smooth", "steady", "bright", "digital", "neural"
+        ];
+
+        const QUOTES_BANK = [
+            "The only way to do great work is to love what you do. Stay hungry, stay foolish, and keep building.",
+            "Simplicity is prerequisite for reliability. Good design is as little design as possible.",
+            "First, solve the problem. Then, write the code. Clean architecture makes complex systems effortless.",
+            "Speed is a byproduct of accuracy. When your fingers know the path, rhythm naturally follows.",
+            "Technology is best when it brings people together and turns imagination into something tangible.",
+            "Precision beats power, and timing beats speed. Master the fundamentals before chasing records."
+        ];
+
+        const CODE_SNIPPETS = [
+            "const calculateWPM = (chars, mins) => Math.max(0, Math.round((chars / 5) / mins));",
+            "function debounce(fn, delay) { let timer; return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), delay); }; }",
+            "const matrix = Array.from({ length: 4 }, (_, i) => i * 2 + 1).filter(n => n > 2);",
+            "if (response.ok && data.status === 200) { console.log('Sync complete:', data.id); }",
+            "export default class Engine { constructor(fps = 60) { this.fps = fps; this.active = true; } }",
+            "const sum = numbers.reduce((acc, curr) => acc + curr, 0); return sum / numbers.length;"
+        ];
+
+        function generateText(mode) {
+            if (mode === 'words') {
+                const arr = [];
+                for (let i = 0; i < 95; i++) {
+                    arr.push(WORD_BANK[Math.floor(Math.random() * WORD_BANK.length)]);
+                }
+                return arr.join(' ');
+            }
+            if (mode === 'punctuation') {
+                const punct = [',', '.', '!', '?', ';', ':'];
+                const arr = [];
+                for (let i = 0; i < 80; i++) {
+                    let w = WORD_BANK[Math.floor(Math.random() * WORD_BANK.length)];
+                    if (i === 0 || Math.random() < 0.16) {
+                        w = w.charAt(0).toUpperCase() + w.slice(1);
+                    }
+                    if (Math.random() < 0.12) {
+                        w = String(Math.floor(Math.random() * 999) + 1);
+                    } else if (Math.random() < 0.22) {
+                        w += punct[Math.floor(Math.random() * punct.length)];
+                    }
+                    arr.push(w);
+                }
+                return arr.join(' ');
+            }
+            if (mode === 'quotes') {
+                const shuffled = [...QUOTES_BANK].sort(() => Math.random() - 0.5);
+                return shuffled.join(' ');
+            }
+            if (mode === 'code') {
+                const shuffled = [...CODE_SNIPPETS].sort(() => Math.random() - 0.5);
+                return shuffled.join(' ');
+            }
+            return WORD_BANK.slice(0, 60).join(' ');
+        }
+
+        /* ==========================================================================
+           2. CHARACTER TO PHYSICAL KEYCODE MAP (FOR NEXT-KEY GUIDE)
+           ========================================================================== */
+        const CHAR_TO_KEY = {
+            '`': { code: 'Backquote', shift: false }, '~': { code: 'Backquote', shift: true },
+            '1': { code: 'Digit1', shift: false }, '!': { code: 'Digit1', shift: true },
+            '2': { code: 'Digit2', shift: false }, '@': { code: 'Digit2', shift: true },
+            '3': { code: 'Digit3', shift: false }, '#': { code: 'Digit3', shift: true },
+            '4': { code: 'Digit4', shift: false }, '$': { code: 'Digit4', shift: true },
+            '5': { code: 'Digit5', shift: false }, '%': { code: 'Digit5', shift: true },
+            '6': { code: 'Digit6', shift: false }, '^': { code: 'Digit6', shift: true },
+            '7': { code: 'Digit7', shift: false }, '&': { code: 'Digit7', shift: true },
+            '8': { code: 'Digit8', shift: false }, '*': { code: 'Digit8', shift: true },
+            '9': { code: 'Digit9', shift: false }, '(': { code: 'Digit9', shift: true },
+            '0': { code: 'Digit0', shift: false }, ')': { code: 'Digit0', shift: true },
+            '-': { code: 'Minus', shift: false }, '_': { code: 'Minus', shift: true },
+            '=': { code: 'Equal', shift: false }, '+': { code: 'Equal', shift: true },
+            '[': { code: 'BracketLeft', shift: false }, '{': { code: 'BracketLeft', shift: true },
+            ']': { code: 'BracketRight', shift: false }, '}': { code: 'BracketRight', shift: true },
+            '\\': { code: 'Backslash', shift: false }, '|': { code: 'Backslash', shift: true },
+            ';': { code: 'Semicolon', shift: false }, ':': { code: 'Semicolon', shift: true },
+            "'": { code: 'Quote', shift: false }, '"': { code: 'Quote', shift: true },
+            ',': { code: 'Comma', shift: false }, '<': { code: 'Comma', shift: true },
+            '.': { code: 'Period', shift: false }, '>': { code: 'Period', shift: true },
+            '/': { code: 'Slash', shift: false }, '?': { code: 'Slash', shift: true },
+            ' ': { code: 'Space', shift: false }
+        };
+
+        // Add A-Z and a-z
+        for (let i = 65; i <= 90; i++) {
+            const upper = String.fromCharCode(i);
+            const lower = upper.toLowerCase();
+            CHAR_TO_KEY[lower] = { code: 'Key' + upper, shift: false };
+            CHAR_TO_KEY[upper] = { code: 'Key' + upper, shift: true };
+        }
+
+        // Left-hand keys use ShiftRight, Right-hand keys use ShiftLeft
+        const LEFT_HAND_CODES = new Set([
+            'Backquote', 'Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5',
+            'KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT',
+            'KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyG',
+            'KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB'
+        ]);
+
+        /* ==========================================================================
+           3. WEB AUDIO API MECHANICAL SOUND SYNTHESIZER
+           ========================================================================== */
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playKeySound(isCorrect) {
+            if (!soundEnabled) return;
+            initAudio();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+
+            if (isCorrect) {
+                // Crisp mechanical tactile click
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(950 + Math.random() * 180, now);
+                osc.frequency.exponentialRampToValueAtTime(180, now + 0.028);
+
+                gain.gain.setValueAtTime(0.14, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.032);
+            } else {
+                // Low muted error thud
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, now);
+                osc.frequency.exponentialRampToValueAtTime(65, now + 0.08);
+
+                gain.gain.setValueAtTime(0.16, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.09);
+            }
+        }
+
+        /* ==========================================================================
+           4. APPLICATION STATE & DOM REFERENCES
+           ========================================================================== */
+        const state = {
+            duration: 30,
+            mode: 'words',
+            text: '',
+            charSpans: [],
+            currentIndex: 0,
+            isRunning: false,
+            isFinished: false,
+            startTime: null,
+            timerInterval: null,
+            timeLeft: 30,
+
+            // 100% Accurate Keystroke Counters
+            totalKeystrokes: 0,
+            correctKeystrokes: 0,
+            errorKeystrokes: 0,
+            errorsThisSecond: 0,
+
+            // Second-by-second timeline for Canvas Chart
+            history: []
+        };
+
+        const els = {
+            workspace: document.getElementById('test-workspace'),
+            resultsPanel: document.getElementById('results-panel'),
+            textContainer: document.getElementById('text-container'),
+            typingContent: document.getElementById('typing-content'),
+            caret: document.getElementById('typing-caret'),
+            startBadge: document.getElementById('start-badge'),
+            capsWarning: document.getElementById('caps-warning'),
+            keyboard: document.getElementById('keyboard'),
+
+            hudWpm: document.getElementById('hud-wpm'),
+            hudAcc: document.getElementById('hud-acc'),
+            hudTime: document.getElementById('hud-time'),
+            hudErr: document.getElementById('hud-err'),
+
+            resSubtitle: document.getElementById('res-subtitle'),
+            resWpm: document.getElementById('res-wpm'),
+            resAcc: document.getElementById('res-acc'),
+            resRaw: document.getElementById('res-raw'),
+            resPb: document.getElementById('res-pb'),
+            resChars: document.getElementById('res-chars'),
+            pbBadge: document.getElementById('pb-badge'),
+            chartCanvas: document.getElementById('results-chart'),
+            chartTooltip: document.getElementById('chart-tooltip')
+        };
+
+        let caretIdleTimeout = null;
+
+        /* ==========================================================================
+           5. CORE ENGINE: INIT, RENDER, CARET, KEYBOARD GUIDE
+           ========================================================================== */
+        function resetTest(keepSameText = false) {
+            clearInterval(state.timerInterval);
+            state.isRunning = false;
+            state.isFinished = false;
+            state.startTime = null;
+            state.timeLeft = state.duration;
+            state.currentIndex = 0;
+            state.totalKeystrokes = 0;
+            state.correctKeystrokes = 0;
+            state.errorKeystrokes = 0;
+            state.errorsThisSecond = 0;
+            state.history = [];
+
+            if (!keepSameText || !state.text) {
+                state.text = generateText(state.mode);
+            }
+
+            // Show workspace, hide results
+            els.workspace.classList.remove('hidden');
+            els.resultsPanel.classList.remove('visible');
+            els.startBadge.classList.remove('hidden');
+
+            // Reset HUD
+            els.hudWpm.textContent = '0';
+            els.hudAcc.textContent = '100%';
+            els.hudTime.textContent = state.duration + 's';
+            els.hudErr.textContent = '0';
+
+            // Render text spans
+            els.textContainer.innerHTML = '';
+            els.typingContent.style.transform = 'translateY(0px)';
+            const frag = document.createDocumentFragment();
+            state.charSpans = [];
+
+            for (let i = 0; i < state.text.length; i++) {
+                const span = document.createElement('span');
+                span.className = 'char' + (i === 0 ? ' current' : '');
+                span.textContent = state.text[i];
+                frag.appendChild(span);
+                state.charSpans.push(span);
+            }
+            els.textContainer.appendChild(frag);
+
+            // Position caret & highlight first key
+            requestAnimationFrame(() => {
+                updateCaretPosition();
+                highlightNextKey();
+            });
+        }
+
+        function updateCaretPosition() {
+            const targetSpan = state.charSpans[state.currentIndex];
+            if (!targetSpan) return;
+
+            const left = targetSpan.offsetLeft;
+            const top = targetSpan.offsetTop;
+
+            els.caret.style.left = left + 'px';
+            els.caret.style.top = (top + 7) + 'px';
+
+            // Auto-scroll lines smoothly so active line stays in the top/middle row
+            const lineHeight = 46;
+            const currentLine = Math.floor(top / lineHeight);
+            if (currentLine >= 2) {
+                const shiftY = (currentLine - 1) * lineHeight;
+                els.typingContent.style.transform = `translateY(-${shiftY}px)`;
+            } else {
+                els.typingContent.style.transform = 'translateY(0px)';
+            }
+        }
+
+        function highlightNextKey() {
+            // Clear previous guide highlights
+            document.querySelectorAll('.key.next-key, .key.next-shift').forEach(k => {
+                k.classList.remove('next-key', 'next-shift');
+            });
+
+            if (state.isFinished || state.currentIndex >= state.text.length) return;
+
+            const expectedChar = state.text[state.currentIndex];
+            const mapping = CHAR_TO_KEY[expectedChar];
+            if (!mapping) return;
+
+            const keyEl = els.keyboard.querySelector(`.key[data-code="${mapping.code}"]`);
+            if (keyEl) keyEl.classList.add('next-key');
+
+            if (mapping.shift) {
+                const shiftCode = LEFT_HAND_CODES.has(mapping.code) ? 'ShiftRight' : 'ShiftLeft';
+                const shiftEl = els.keyboard.querySelector(`.key[data-code="${shiftCode}"]`);
+                if (shiftEl) shiftEl.classList.add('next-shift');
+            }
+        }
+
+        function flashKey(code, isCorrect) {
+            const keyEl = els.keyboard.querySelector(`.key[data-code="${code}"]`);
+            if (!keyEl) return;
+
+            keyEl.classList.add('pressed');
+            if (isCorrect !== null) {
+                const cls = isCorrect ? 'key-correct' : 'key-wrong';
+                keyEl.classList.add(cls);
+                setTimeout(() => keyEl.classList.remove(cls), 180);
+            }
+        }
+
+        /* ==========================================================================
+           6. ACCURATE TIMER & WPM CALCULATIONS
+           ========================================================================== */
+        function getCorrectCharsInBuffer() {
+            let count = 0;
+            for (let i = 0; i < state.currentIndex; i++) {
+                if (state.charSpans[i].classList.contains('correct')) {
+                    count++;
+                }
+            }
+            return count;
+        }
+
+        function calculateMetrics() {
+            if (!state.startTime) return { netWpm: 0, rawWpm: 0, accuracy: 100 };
+            const elapsedMs = Math.max(100, performance.now() - state.startTime);
+            const elapsedMins = elapsedMs / 60000;
+
+            const correctInBuffer = getCorrectCharsInBuffer();
+            const netWpm = Math.max(0, Math.round((correctInBuffer / 5) / elapsedMins));
+            const rawWpm = Math.round((state.totalKeystrokes / 5) / elapsedMins);
+            const accuracy = state.totalKeystrokes > 0
+                ? Math.round((state.correctKeystrokes / state.totalKeystrokes) * 100)
+                : 100;
+
+            return { netWpm, rawWpm, accuracy };
+        }
+
+        function updateLiveHUD() {
+            const { netWpm, accuracy } = calculateMetrics();
+            els.hudWpm.textContent = netWpm;
+            els.hudAcc.textContent = accuracy + '%';
+            els.hudErr.textContent = state.errorKeystrokes;
+        }
+
+        function startTimer() {
+            state.isRunning = true;
+            state.startTime = performance.now();
+            els.startBadge.classList.add('hidden');
+
+            let elapsedSeconds = 0;
+            state.timerInterval = setInterval(() => {
+                elapsedSeconds++;
+                state.timeLeft = Math.max(0, state.duration - elapsedSeconds);
+                els.hudTime.textContent = state.timeLeft + 's';
+
+                const { netWpm, rawWpm } = calculateMetrics();
+                state.history.push({
+                    sec: elapsedSeconds,
+                    wpm: netWpm,
+                    raw: rawWpm,
+                    errors: state.errorsThisSecond
+                });
+                state.errorsThisSecond = 0;
+
+                updateLiveHUD();
+
+                if (state.timeLeft <= 0) {
+                    finishTest();
+                }
+            }, 1000);
+        }
+
+        function finishTest() {
+            clearInterval(state.timerInterval);
+            state.isRunning = false;
+            state.isFinished = true;
+
+            const { netWpm, rawWpm, accuracy } = calculateMetrics();
+
+            // Save & Check Personal Best per duration
+            const pbKey = `typemaster_pb_${state.duration}s`;
+            const prevPb = parseInt(localStorage.getItem(pbKey) || '0', 10);
+            const isNewPb = netWpm > prevPb && netWpm > 0;
+            const bestWpm = isNewPb ? netWpm : prevPb;
+            if (isNewPb) {
+                localStorage.setItem(pbKey, String(netWpm));
+            }
+
+            // Populate Results UI
+            const modeNames = {
+                words: 'Common English Words',
+                punctuation: 'Punctuation & Numbers',
+                quotes: 'Quotes',
+                code: 'Programming Code'
+            };
+            els.resSubtitle.textContent = `${state.duration}s • ${modeNames[state.mode]}`;
+            els.resWpm.textContent = netWpm;
+            els.resAcc.textContent = accuracy + '%';
+            els.resRaw.textContent = rawWpm;
+            els.resPb.textContent = bestWpm + ' WPM';
+            els.resChars.textContent = `${state.correctKeystrokes} / ${state.errorKeystrokes} / ${state.totalKeystrokes}`;
+
+            if (isNewPb) {
+                els.pbBadge.classList.add('visible');
+            } else {
+                els.pbBadge.classList.remove('visible');
+            }
+
+            // Switch views
+            els.workspace.classList.add('hidden');
+            els.resultsPanel.classList.add('visible');
+
+            // Render Canvas Chart
+            requestAnimationFrame(() => drawResultsChart());
+        }
+
+        /* ==========================================================================
+           7. KEYBOARD EVENT LISTENERS
+           ========================================================================== */
+        window.addEventListener('keydown', (e) => {
+            // Caps Lock detection
+            if (e.getModifierState) {
+                els.capsWarning.classList.toggle('visible', e.getModifierState('CapsLock'));
+            }
+
+            // Quick Restart on Escape
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                resetTest(false);
+                return;
+            }
+
+            // Ignore if results screen is showing
+            if (state.isFinished) return;
+
+            // Prevent default scrolling on Space or Tab
+            if (e.code === 'Space' || e.code === 'Tab') {
+                e.preventDefault();
+            }
+
+            // Ignore modifier-only keys or browser shortcuts (Ctrl+R, etc.)
+            if (e.ctrlKey || e.metaKey || e.altKey) {
+                flashKey(e.code, null);
+                return;
+            }
+            if (['Shift', 'CapsLock', 'Control', 'Alt', 'Meta', 'Tab', 'Enter'].includes(e.key)) {
+                flashKey(e.code, null);
+                return;
+            }
+
+            // Backspace handling
+            if (e.key === 'Backspace') {
+                e.preventDefault();
+                flashKey('Backspace', null);
+                if (state.currentIndex > 0) {
+                    state.charSpans[state.currentIndex]?.classList.remove('current');
+                    state.currentIndex--;
+                    const prevSpan = state.charSpans[state.currentIndex];
+                    prevSpan.classList.remove('correct', 'incorrect');
+                    prevSpan.classList.add('current');
+                    playKeySound(true);
+                    updateCaretPosition();
+                    highlightNextKey();
+                    updateLiveHUD();
+                }
+                return;
+            }
+
+            // Only process printable single characters
+            if (e.key.length !== 1) return;
+
+            // Start timer strictly on the VERY FIRST character keypress
+            if (!state.isRunning) {
+                startTimer();
+            }
+
+            // Caret solid while actively typing
+            els.caret.classList.add('typing');
+            clearTimeout(caretIdleTimeout);
+            caretIdleTimeout = setTimeout(() => els.caret.classList.remove('typing'), 400);
+
+            const expectedChar = state.text[state.currentIndex];
+            const isCorrect = e.key === expectedChar;
+
+            state.totalKeystrokes++;
+            if (isCorrect) {
+                state.correctKeystrokes++;
+                state.charSpans[state.currentIndex].classList.add('correct');
+            } else {
+                state.errorKeystrokes++;
+                state.errorsThisSecond++;
+                state.charSpans[state.currentIndex].classList.add('incorrect');
+            }
+
+            state.charSpans[state.currentIndex].classList.remove('current');
+            state.currentIndex++;
+
+            playKeySound(isCorrect);
+            flashKey(e.code, isCorrect);
+
+            if (state.currentIndex >= state.text.length) {
+                finishTest();
+                return;
+            }
+
+            state.charSpans[state.currentIndex].classList.add('current');
+            updateCaretPosition();
+            highlightNextKey();
+            updateLiveHUD();
+        });
+
+        window.addEventListener('keyup', (e) => {
+            const keyEl = els.keyboard.querySelector(`.key[data-code="${e.code}"]`);
+            if (keyEl) keyEl.classList.remove('pressed');
+        });
+
+        window.addEventListener('resize', () => {
+            if (!state.isFinished) {
+                updateCaretPosition();
+            } else {
+                drawResultsChart();
+            }
+        });
+
+        /* ==========================================================================
+           8. INTERACTIVE HTML5 CANVAS PERFORMANCE CHART
+           ========================================================================== */
+        let chartPoints = [];
+
+        function drawResultsChart() {
+            const canvas = els.chartCanvas;
+            const wrap = canvas.parentElement;
+            const dpr = window.devicePixelRatio || 1;
+            const width = wrap.clientWidth;
+            const height = wrap.clientHeight;
+
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+
+            ctx.clearRect(0, 0, width, height);
+
+            const data = state.history.length > 0
+                ? state.history
+                : [{ sec: 1, wpm: parseInt(els.resWpm.textContent, 10) || 0, errors: state.errorKeystrokes }];
+
+            const pad = { top: 20, right: 20, bottom: 30, left: 42 };
+            const plotW = width - pad.left - pad.right;
+            const plotH = height - pad.top - pad.bottom;
+
+            const maxWpm = Math.max(40, ...data.map(d => d.wpm)) * 1.15;
+
+            // Grid lines & Y-axis labels
+            ctx.strokeStyle = 'rgba(240, 246, 252, 0.07)';
+            ctx.fillStyle = '#8b949e';
+            ctx.font = '11px "JetBrains Mono", monospace';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+
+            const steps = 4;
+            for (let i = 0; i <= steps; i++) {
+                const yVal = Math.round((maxWpm / steps) * (steps - i));
+                const y = pad.top + (plotH / steps) * i;
+                ctx.beginPath();
+                ctx.moveTo(pad.left, y);
+                ctx.lineTo(width - pad.right, y);
+                ctx.stroke();
+                ctx.fillText(yVal, pad.left - 10, y);
+            }
+
+            // Compute coordinates
+            chartPoints = data.map((d, idx) => {
+                const x = data.length === 1
+                    ? pad.left + plotW / 2
+                    : pad.left + (idx / (data.length - 1)) * plotW;
+                const y = pad.top + plotH - (d.wpm / maxWpm) * plotH;
+                return { x, y, ...d };
+            });
+
+            // X-axis labels
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            const labelStep = Math.max(1, Math.ceil(data.length / 8));
+            chartPoints.forEach((pt, idx) => {
+                if (idx % labelStep === 0 || idx === chartPoints.length - 1) {
+                    ctx.fillText(pt.sec + 's', pt.x, height - pad.bottom + 10);
+                }
+            });
+
+            // Gradient Fill under WPM curve
+            if (chartPoints.length > 1) {
+                const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
+                grad.addColorStop(0, 'rgba(6, 182, 212, 0.32)');
+                grad.addColorStop(1, 'rgba(6, 182, 212, 0.0)');
+
+                ctx.beginPath();
+                ctx.moveTo(chartPoints[0].x, pad.top + plotH);
+                chartPoints.forEach(pt => ctx.lineTo(pt.x, pt.y));
+                ctx.lineTo(chartPoints[chartPoints.length - 1].x, pad.top + plotH);
+                ctx.closePath();
+                ctx.fillStyle = grad;
+                ctx.fill();
+
+                // Main WPM Line
+                ctx.beginPath();
+                ctx.moveTo(chartPoints[0].x, chartPoints[0].y);
+                chartPoints.forEach(pt => ctx.lineTo(pt.x, pt.y));
+                ctx.strokeStyle = '#06b6d4';
+                ctx.lineWidth = 2.5;
+                ctx.lineJoin = 'round';
+                ctx.stroke();
+            }
+
+            // Error Markers & Data Dots
+            chartPoints.forEach(pt => {
+                if (pt.errors > 0) {
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, 5, 0, Math.PI * 2);
+                    ctx.fillStyle = '#ef4444';
+                    ctx.fill();
+                    ctx.strokeStyle = '#0d1117';
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+                } else if (chartPoints.length <= 35) {
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, 2.5, 0, Math.PI * 2);
+                    ctx.fillStyle = '#06b6d4';
+                    ctx.fill();
+                }
+            });
+        }
+
+        // Interactive Canvas Hover Tooltip
+        els.chartCanvas.addEventListener('mousemove', (e) => {
+            if (chartPoints.length === 0) return;
+            const rect = els.chartCanvas.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+
+            let closest = chartPoints[0];
+            let minDist = Math.abs(mouseX - closest.x);
+            for (const pt of chartPoints) {
+                const d = Math.abs(mouseX - pt.x);
+                if (d < minDist) {
+                    minDist = d;
+                    closest = pt;
+                }
+            }
+
+            if (minDist < 30) {
+                els.chartTooltip.style.opacity = '1';
+                els.chartTooltip.style.left = Math.min(rect.width - 130, Math.max(10, closest.x + 12)) + 'px';
+                els.chartTooltip.style.top = Math.max(10, closest.y - 45) + 'px';
+                els.chartTooltip.innerHTML = `
+                    <div style="color:#8b949e;margin-bottom:2px;">Second ${closest.sec}s</div>
+                    <div style="color:#06b6d4;">WPM: <strong>${closest.wpm}</strong></div>
+                    <div style="color:#ef4444;">Errors: <strong>${closest.errors}</strong></div>
+                `;
+            } else {
+                els.chartTooltip.style.opacity = '0';
+            }
+        });
+
+        els.chartCanvas.addEventListener('mouseleave', () => {
+            els.chartTooltip.style.opacity = '0';
+        });
+
+        /* ==========================================================================
+           9. UI BUTTON CONTROLS
+           ========================================================================== */
+        document.querySelectorAll('#time-modes .pill-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#time-modes .pill-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                state.duration = parseInt(btn.dataset.time, 10);
+                btn.blur();
+                resetTest(false);
+            });
+        });
+
+        document.querySelectorAll('#content-modes .pill-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#content-modes .pill-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                state.mode = btn.dataset.mode;
+                btn.blur();
+                resetTest(false);
+            });
+        });
+
+        document.getElementById('btn-sound').addEventListener('click', function () {
+            soundEnabled = !soundEnabled;
+            this.classList.toggle('active', soundEnabled);
+            this.blur();
+            if (soundEnabled) playKeySound(true);
+        });
+
+        document.getElementById('btn-zones').addEventListener('click', function () {
+            const active = els.keyboard.classList.toggle('finger-zones');
+            this.classList.toggle('active', active);
+            this.blur();
+        });
+
+        document.getElementById('btn-restart').addEventListener('click', function () {
+            this.blur();
+            resetTest(false);
+        });
+
+        document.getElementById('btn-play-again').addEventListener('click', () => resetTest(true));
+        document.getElementById('btn-next-test').addEventListener('click', () => resetTest(false));
+
+        // Initialize on load
+        window.onload = () => resetTest(false);
+    </script>
+</body>
+</html>
