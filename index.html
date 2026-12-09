@@ -1,34 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="obsidian">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TypeMaster Pro — PC Typing Speed & Mechanical Keyboard Trainer</title>
+    <title>TypeMaster Pro Studio — PC Typing Speed & Bangla/English Trainer</title>
     <style>
         /* ==========================================================================
-           1. CSS VARIABLES & RESET
+           1. STUDIO THEME VARIABLES & RESET
            ========================================================================== */
-        :root {
-            --bg-main: #0d1117;
-            --bg-surface: #161b22;
-            --bg-surface-glass: rgba(22, 27, 34, 0.78);
-            --bg-elevated: #21262d;
+        :root,
+        [data-theme="obsidian"] {
+            --bg-main: #0b0f17;
+            --bg-gradient-1: rgba(6, 182, 212, 0.08);
+            --bg-gradient-2: rgba(16, 185, 129, 0.06);
+            --bg-surface: #131924;
+            --bg-glass: rgba(19, 25, 36, 0.84);
+            --bg-elevated: #1c2433;
+            --bg-key-top: #232c3d;
+            --bg-key-bot: #181f2c;
+            --key-shadow-col: #090c12;
+
             --border-subtle: rgba(240, 246, 252, 0.08);
             --border-strong: rgba(240, 246, 252, 0.16);
 
-            --text-primary: #e6edf3;
-            --text-secondary: #8b949e;
-            --text-muted: #484f58;
+            --text-primary: #eef2f6;
+            --text-secondary: #94a3b8;
+            --text-muted: #4b5563;
 
-            --accent-cyan: #06b6d4;
-            --accent-cyan-glow: rgba(6, 182, 212, 0.35);
-            --accent-amber: #f59e0b;
+            --accent-primary: #06b6d4;
+            --accent-primary-glow: rgba(6, 182, 212, 0.35);
             --accent-emerald: #10b981;
             --accent-emerald-bg: rgba(16, 185, 129, 0.14);
+            --accent-amber: #f59e0b;
             --accent-coral: #ef4444;
             --accent-coral-bg: rgba(239, 68, 68, 0.18);
 
-            /* Finger Zone Colors */
             --f-l-pinky: #ec4899;
             --f-l-ring: #f59e0b;
             --f-l-middle: #10b981;
@@ -38,12 +44,69 @@
             --f-r-middle: #10b981;
             --f-r-ring: #f59e0b;
             --f-r-pinky: #ec4899;
+        }
 
-            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        [data-theme="carbon"] {
+            --bg-main: #0c0c0e;
+            --bg-gradient-1: rgba(245, 158, 11, 0.07);
+            --bg-gradient-2: rgba(217, 119, 6, 0.05);
+            --bg-surface: #141417;
+            --bg-glass: rgba(20, 20, 23, 0.88);
+            --bg-elevated: #1f1f24;
+            --bg-key-top: #27272d;
+            --bg-key-bot: #1a1a1f;
+            --key-shadow-col: #050506;
+
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.16);
+
+            --text-primary: #f4f4f5;
+            --text-secondary: #a1a1aa;
+            --text-muted: #52525b;
+
+            --accent-primary: #f59e0b;
+            --accent-primary-glow: rgba(245, 158, 11, 0.35);
+            --accent-emerald: #22c55e;
+            --accent-emerald-bg: rgba(34, 197, 94, 0.14);
+            --accent-amber: #eab308;
+            --accent-coral: #ef4444;
+            --accent-coral-bg: rgba(239, 68, 68, 0.18);
+        }
+
+        [data-theme="daylight"] {
+            --bg-main: #f1f5f9;
+            --bg-gradient-1: rgba(2, 132, 199, 0.06);
+            --bg-gradient-2: rgba(16, 185, 129, 0.05);
+            --bg-surface: #ffffff;
+            --bg-glass: rgba(255, 255, 255, 0.92);
+            --bg-elevated: #e2e8f0;
+            --bg-key-top: #ffffff;
+            --bg-key-bot: #f1f5f9;
+            --key-shadow-col: #cbd5e1;
+
+            --border-subtle: rgba(15, 23, 42, 0.09);
+            --border-strong: rgba(15, 23, 42, 0.18);
+
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+
+            --accent-primary: #0284c7;
+            --accent-primary-glow: rgba(2, 132, 199, 0.25);
+            --accent-emerald: #059669;
+            --accent-emerald-bg: rgba(5, 150, 105, 0.12);
+            --accent-amber: #d97706;
+            --accent-coral: #dc2626;
+            --accent-coral-bg: rgba(220, 38, 38, 0.14);
+        }
+
+        :root {
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Nirmala UI', 'Kalpurush', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
             --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+            --font-bn: 'Nirmala UI', 'Kalpurush', 'Hind Siliguri', 'Noto Sans Bengali', 'SolaimanLipi', sans-serif;
             --radius-sm: 8px;
             --radius-md: 14px;
-            --radius-lg: 20px;
+            --radius-lg: 18px;
         }
 
         * {
@@ -56,8 +119,8 @@
         body {
             background-color: var(--bg-main);
             background-image:
-                radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.07) 0%, transparent 40%),
-                radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.06) 0%, transparent 45%);
+                radial-gradient(circle at 12% 12%, var(--bg-gradient-1) 0%, transparent 42%),
+                radial-gradient(circle at 88% 82%, var(--bg-gradient-2) 0%, transparent 45%);
             color: var(--text-primary);
             font-family: var(--font-sans);
             min-height: 100vh;
@@ -65,81 +128,120 @@
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            padding: 20px 32px;
+            padding: 16px 24px;
+            transition: background-color 0.25s ease, color 0.25s ease;
             overflow-x: hidden;
         }
 
-        /* ==========================================================================
-           2. HEADER & CONTROLS BAR
-           ========================================================================== */
+        /* PC-Only Notice Banner (Shown only on < 768px) */
+        .mobile-notice {
+            display: none;
+            width: 100%;
+            max-width: 1140px;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid var(--accent-amber);
+            color: var(--accent-amber);
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        @media (max-width: 767px) {
+            .mobile-notice { display: block; }
+        }
+
         .app-shell {
             width: 100%;
-            max-width: 1180px;
+            max-width: 1140px;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 14px;
             flex: 1;
         }
 
+        /* ==========================================================================
+           2. HEADER & STUDIO TOOLBAR
+           ========================================================================== */
         header {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 12px 18px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+        }
+
+        .header-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 16px;
-            padding: 12px 20px;
-            background: var(--bg-surface-glass);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+            gap: 12px;
+        }
+
+        .header-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-subtle);
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 11px;
         }
 
         .brand-icon {
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             border-radius: 10px;
-            background: linear-gradient(135deg, var(--accent-cyan), #3b82f6);
+            background: linear-gradient(135deg, var(--accent-primary), #3b82f6);
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 0 18px var(--accent-cyan-glow);
+            box-shadow: 0 0 16px var(--accent-primary-glow);
         }
 
         .brand-text h1 {
-            font-size: 1.15rem;
+            font-size: 1.08rem;
             font-weight: 800;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.3px;
             color: var(--text-primary);
+            line-height: 1.15;
         }
 
         .brand-text span {
-            font-size: 0.72rem;
-            color: var(--accent-cyan);
+            font-size: 0.68rem;
+            color: var(--accent-primary);
             font-family: var(--font-mono);
             text-transform: uppercase;
-            letter-spacing: 1.2px;
+            letter-spacing: 1.1px;
+            font-weight: 700;
         }
 
-        .controls-bar {
+        .toolbar-group {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
         .pill-group {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            background: rgba(13, 17, 23, 0.7);
-            padding: 4px;
-            border-radius: 10px;
+            background: var(--bg-main);
+            padding: 3px;
+            border-radius: 9px;
             border: 1px solid var(--border-subtle);
             gap: 2px;
         }
@@ -149,38 +251,40 @@
             border: none;
             color: var(--text-secondary);
             font-family: var(--font-sans);
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             font-weight: 600;
-            padding: 6px 12px;
+            padding: 5px 11px;
             border-radius: 7px;
             cursor: pointer;
-            transition: all 0.18s ease;
+            transition: all 0.16s ease;
+            white-space: nowrap;
         }
 
         .pill-btn:hover {
             color: var(--text-primary);
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--bg-elevated);
         }
 
         .pill-btn.active {
             background: var(--bg-elevated);
-            color: var(--accent-cyan);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+            color: var(--accent-primary);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
         }
 
         .icon-btn {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            background: rgba(13, 17, 23, 0.7);
+            gap: 5px;
+            background: var(--bg-main);
             border: 1px solid var(--border-subtle);
             color: var(--text-secondary);
-            font-size: 0.8rem;
+            font-family: var(--font-sans);
+            font-size: 0.76rem;
             font-weight: 600;
-            padding: 7px 12px;
-            border-radius: 10px;
+            padding: 6px 10px;
+            border-radius: 8px;
             cursor: pointer;
-            transition: all 0.18s ease;
+            transition: all 0.16s ease;
         }
 
         .icon-btn:hover {
@@ -190,32 +294,33 @@
 
         .icon-btn.active {
             color: var(--accent-emerald);
-            border-color: rgba(16, 185, 129, 0.4);
-            background: rgba(16, 185, 129, 0.08);
+            border-color: rgba(16, 185, 129, 0.45);
+            background: var(--accent-emerald-bg);
         }
 
         .icon-btn svg {
-            width: 15px;
-            height: 15px;
+            width: 14px;
+            height: 14px;
         }
 
         /* ==========================================================================
-           3. LIVE HUD & CAPS LOCK WARNING
+           3. LIVE TELEMETRY HUD ROW
            ========================================================================== */
         .hud-row {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
+            grid-template-columns: repeat(4, 1fr) 1.35fr;
+            gap: 12px;
         }
 
         .hud-card {
-            background: var(--bg-surface-glass);
+            background: var(--bg-glass);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-md);
-            padding: 14px 20px;
+            padding: 11px 16px;
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            justify-content: center;
+            gap: 2px;
             position: relative;
             overflow: hidden;
         }
@@ -227,28 +332,28 @@
             left: 0;
             width: 100%;
             height: 2px;
-            background: linear-gradient(90deg, transparent, var(--card-accent, var(--accent-cyan)), transparent);
-            opacity: 0.6;
+            background: linear-gradient(90deg, transparent, var(--card-accent, var(--accent-primary)), transparent);
+            opacity: 0.7;
         }
 
         .hud-label {
-            font-size: 0.72rem;
+            font-size: 0.68rem;
             text-transform: uppercase;
-            letter-spacing: 1.2px;
+            letter-spacing: 1px;
             color: var(--text-secondary);
             font-weight: 700;
         }
 
         .hud-value {
             font-family: var(--font-mono);
-            font-size: 2rem;
-            font-weight: 700;
+            font-size: 1.75rem;
+            font-weight: 800;
             color: var(--text-primary);
             line-height: 1.1;
         }
 
-        .hud-card.wpm { --card-accent: var(--accent-cyan); }
-        .hud-card.wpm .hud-value { color: var(--accent-cyan); }
+        .hud-card.wpm { --card-accent: var(--accent-primary); }
+        .hud-card.wpm .hud-value { color: var(--accent-primary); }
 
         .hud-card.acc { --card-accent: var(--accent-emerald); }
         .hud-card.acc .hud-value { color: var(--accent-emerald); }
@@ -256,57 +361,19 @@
         .hud-card.time { --card-accent: var(--accent-amber); }
         .hud-card.time .hud-value { color: var(--accent-amber); }
 
-        .hud-card.err { --card-accent: var(--accent-coral); }
-        .hud-card.err .hud-value { color: var(--accent-coral); }
+        .hud-card.streak { --card-accent: #a855f7; }
+        .hud-card.streak .hud-value { color: #a855f7; }
 
-        .status-strip {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            min-height: 28px;
-            padding: 0 4px;
+        .hud-card.spark {
+            padding: 8px 12px;
+            --card-accent: var(--accent-primary);
         }
 
-        .caps-warning {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(245, 158, 11, 0.15);
-            border: 1px solid rgba(245, 158, 11, 0.45);
-            color: var(--accent-amber);
-            font-size: 0.8rem;
-            font-weight: 700;
-            padding: 4px 12px;
-            border-radius: 999px;
-            opacity: 0;
-            transform: translateY(-4px);
-            transition: all 0.2s ease;
-            pointer-events: none;
-        }
-
-        .caps-warning.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .shortcut-hint {
-            font-size: 0.78rem;
-            color: var(--text-secondary);
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .kbd-badge {
-            display: inline-block;
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-strong);
-            color: var(--text-primary);
-            padding: 2px 6px;
-            border-radius: 5px;
-            margin-right: 4px;
+        #sparkline-canvas {
+            width: 100%;
+            height: 36px;
+            display: block;
+            margin-top: 2px;
         }
 
         /* ==========================================================================
@@ -314,33 +381,80 @@
            ========================================================================== */
         .typing-arena {
             position: relative;
-            background: var(--bg-surface-glass);
+            background: var(--bg-glass);
             backdrop-filter: blur(14px);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-lg);
-            padding: 28px 34px;
-            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
-            transition: border-color 0.2s ease;
+            padding: 22px 30px 26px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
             cursor: text;
+            transition: border-color 0.2s ease;
         }
 
         .typing-arena.focused {
-            border-color: rgba(6, 182, 212, 0.35);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 1px var(--accent-primary-glow), 0 12px 36px rgba(0, 0, 0, 0.25);
+        }
+
+        .arena-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            min-height: 22px;
+        }
+
+        .caps-warning {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245, 158, 11, 0.16);
+            border: 1px solid rgba(245, 158, 11, 0.5);
+            color: var(--accent-amber);
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 999px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .caps-warning.visible { opacity: 1; }
+
+        .shortcut-hint {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .kbd-badge {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            padding: 1px 6px;
+            border-radius: 5px;
+            margin-right: 3px;
         }
 
         .typing-viewport {
             position: relative;
-            height: 138px; /* Exactly 3 lines of 46px line-height */
+            height: 144px; /* 3 lines of 48px */
             overflow: hidden;
-            mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
-            -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+            mask-image: linear-gradient(to bottom, black 84%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 84%, transparent 100%);
         }
 
         .typing-content {
             position: relative;
             font-family: var(--font-mono);
-            font-size: 1.65rem;
-            line-height: 46px;
+            font-size: 1.62rem;
+            line-height: 48px;
             letter-spacing: 0.4px;
             color: var(--text-muted);
             white-space: pre-wrap;
@@ -348,46 +462,42 @@
             transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
+        .typing-content.lang-bn {
+            font-family: var(--font-bn);
+            font-size: 1.8rem;
+            letter-spacing: 0.2px;
+        }
+
         .char {
             position: relative;
             border-radius: 3px;
-            transition: color 0.06s ease;
+            transition: color 0.05s ease;
         }
 
-        .char.correct {
-            color: var(--accent-emerald);
-        }
-
+        .char.correct { color: var(--accent-emerald); }
         .char.incorrect {
             color: var(--accent-coral);
             background-color: var(--accent-coral-bg);
             border-bottom: 2px solid var(--accent-coral);
         }
+        .char.current { color: var(--text-primary); }
 
-        .char.current {
-            color: var(--text-primary);
-        }
-
-        /* Smooth Animated Caret */
         #typing-caret {
             position: absolute;
-            top: 7px;
+            top: 8px;
             left: 0;
             width: 3px;
             height: 32px;
-            background-color: var(--accent-cyan);
+            background-color: var(--accent-primary);
             border-radius: 2px;
-            box-shadow: 0 0 12px var(--accent-cyan);
+            box-shadow: 0 0 12px var(--accent-primary);
             pointer-events: none;
-            transition: left 0.07s ease-out, top 0.12s ease-out;
+            transition: left 0.06s ease-out, top 0.12s ease-out;
             animation: caretBlink 1s infinite;
             z-index: 5;
         }
 
-        #typing-caret.typing {
-            animation: none;
-            opacity: 1;
-        }
+        #typing-caret.typing { animation: none; opacity: 1; }
 
         @keyframes caretBlink {
             0%, 49% { opacity: 1; }
@@ -396,42 +506,144 @@
 
         .start-prompt-badge {
             position: absolute;
-            bottom: 10px;
-            right: 18px;
-            font-size: 0.75rem;
+            bottom: 8px;
+            right: 16px;
+            font-size: 0.72rem;
             font-family: var(--font-mono);
-            color: var(--accent-cyan);
-            background: rgba(6, 182, 212, 0.1);
-            border: 1px solid rgba(6, 182, 212, 0.25);
-            padding: 3px 10px;
+            color: var(--accent-primary);
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-strong);
+            padding: 2px 10px;
             border-radius: 999px;
             transition: opacity 0.25s ease;
         }
 
-        .start-prompt-badge.hidden {
-            opacity: 0;
-            pointer-events: none;
+        .start-prompt-badge.hidden { opacity: 0; pointer-events: none; }
+
+        /* ==========================================================================
+           5. EXPLICIT "NEXT KEY TO PRESS" GUIDE HUD BAR (লক্ষ্য কী-গাইড)
+           ========================================================================== */
+        .next-key-guide {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding: 10px 20px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-strong);
+            border-left: 4px solid var(--accent-primary);
+            border-radius: var(--radius-md);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+            transition: all 0.2s ease;
+        }
+
+        .next-key-guide.hidden { display: none; }
+
+        .guide-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .guide-tag {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-secondary);
+        }
+
+        .guide-target-char {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 38px;
+            height: 34px;
+            padding: 0 10px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--accent-primary);
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            box-shadow: 0 0 12px var(--accent-primary-glow);
+        }
+
+        .guide-arrow {
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .guide-keys-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .guide-keycap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 32px;
+            padding: 0 10px;
+            background: linear-gradient(180deg, var(--bg-key-top) 0%, var(--bg-key-bot) 100%);
+            border: 1px solid var(--border-strong);
+            border-bottom: 3px solid var(--key-shadow-col);
+            border-radius: 7px;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .guide-keycap.shift-cap {
+            border-color: var(--accent-amber);
+            color: var(--accent-amber);
+        }
+
+        .guide-finger-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-main);
+            border: 1px solid var(--border-subtle);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .finger-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-primary);
         }
 
         /* ==========================================================================
-           5. INTERACTIVE PC QWERTY KEYBOARD
+           6. FULL REALISTIC INTERACTIVE PC ANSI KEYBOARD
            ========================================================================== */
         .keyboard-wrapper {
-            background: linear-gradient(180deg, #161b22 0%, #0f131a 100%);
+            background: var(--bg-surface);
             border: 1px solid var(--border-strong);
             border-radius: var(--radius-lg);
-            padding: 18px 20px 22px;
-            box-shadow:
-                0 20px 50px rgba(0, 0, 0, 0.5),
-                inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            padding: 14px 16px 16px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 7px;
         }
 
         .kb-row {
             display: flex;
-            gap: 7px;
+            gap: 6px;
             justify-content: center;
             width: 100%;
         }
@@ -440,130 +652,206 @@
             position: relative;
             height: 50px;
             flex: 1;
-            min-width: 44px;
-            background: linear-gradient(180deg, #242b35 0%, #1b2028 100%);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-bottom: 4px solid #0b0e14;
-            border-radius: 9px;
+            min-width: 40px;
+            background: linear-gradient(180deg, var(--bg-key-top) 0%, var(--bg-key-bot) 100%);
+            border: 1px solid var(--border-subtle);
+            border-bottom: 4px solid var(--key-shadow-col);
+            border-radius: 8px;
             color: var(--text-secondary);
             font-family: var(--font-mono);
-            font-size: 0.85rem;
-            font-weight: 600;
+            font-size: 0.84rem;
+            font-weight: 700;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
-            transition: transform 0.05s ease, box-shadow 0.05s ease, background 0.1s ease, border-color 0.1s ease, color 0.1s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+            transition: transform 0.05s ease, box-shadow 0.05s ease, background 0.08s ease, border-color 0.08s ease, color 0.08s ease;
             overflow: hidden;
         }
 
-        .key .sub-label {
-            font-size: 0.65rem;
-            color: var(--text-muted);
+        .key .en-corner {
             position: absolute;
-            top: 4px;
-            left: 7px;
+            top: 3px;
+            left: 5px;
+            font-size: 0.62rem;
+            font-family: var(--font-mono);
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .key .shift-corner {
+            position: absolute;
+            top: 3px;
+            right: 5px;
+            font-size: 0.66rem;
+            color: var(--text-muted);
+            font-weight: 600;
         }
 
         .key .main-label {
-            margin-top: 4px;
+            font-size: 0.92rem;
+            margin-top: 6px;
         }
 
-        .key.single-label .main-label {
+        .keyboard-wrapper.lang-bn .key .main-label {
+            font-family: var(--font-bn);
+            font-size: 1.08rem;
+            color: var(--text-primary);
+        }
+
+        .keyboard-wrapper.lang-bn .key .shift-corner {
+            font-family: var(--font-bn);
+            font-size: 0.74rem;
+            color: var(--accent-amber);
+            opacity: 0.85;
+        }
+
+        .key.special-key .main-label {
+            font-family: var(--font-mono) !important;
+            font-size: 0.74rem !important;
             margin-top: 0;
+            color: var(--text-secondary) !important;
         }
 
-        /* Special Key Widths */
+        /* ANSI Key Widths */
         .key.w-15 { flex: 1.5; }
         .key.w-175 { flex: 1.8; }
         .key.w-20 { flex: 2.1; }
-        .key.w-225 { flex: 2.4; }
+        .key.w-225 { flex: 2.35; }
         .key.w-275 { flex: 2.8; }
-        .key.w-space { flex: 6.5; }
+        .key.w-space { flex: 6.4; }
 
-        /* Home row tactile bumps on F and J */
+        /* Tactile Home Row Bumps (F & J) */
         .key[data-code="KeyF"]::after,
         .key[data-code="KeyJ"]::after {
             content: '';
             position: absolute;
-            bottom: 6px;
+            bottom: 4px;
             width: 12px;
             height: 2px;
-            background: rgba(255, 255, 255, 0.25);
+            background: var(--text-muted);
             border-radius: 2px;
         }
 
-        /* Finger Zone Color Coding (when toggled ON) */
-        .keyboard-wrapper.finger-zones .key[data-finger="l-pinky"] { border-top: 2px solid var(--f-l-pinky); }
-        .keyboard-wrapper.finger-zones .key[data-finger="l-ring"] { border-top: 2px solid var(--f-l-ring); }
-        .keyboard-wrapper.finger-zones .key[data-finger="l-middle"] { border-top: 2px solid var(--f-l-middle); }
-        .keyboard-wrapper.finger-zones .key[data-finger="l-index"] { border-top: 2px solid var(--f-l-index); }
-        .keyboard-wrapper.finger-zones .key[data-finger="thumb"] { border-top: 2px solid var(--f-thumb); }
-        .keyboard-wrapper.finger-zones .key[data-finger="r-index"] { border-top: 2px solid var(--f-r-index); }
-        .keyboard-wrapper.finger-zones .key[data-finger="r-middle"] { border-top: 2px solid var(--f-r-middle); }
-        .keyboard-wrapper.finger-zones .key[data-finger="r-ring"] { border-top: 2px solid var(--f-r-ring); }
-        .keyboard-wrapper.finger-zones .key[data-finger="r-pinky"] { border-top: 2px solid var(--f-r-pinky); }
+        /* Finger Zone Color Coding */
+        .keyboard-wrapper.finger-zones .key[data-finger="l-pinky"] { border-bottom-color: var(--f-l-pinky); }
+        .keyboard-wrapper.finger-zones .key[data-finger="l-ring"] { border-bottom-color: var(--f-l-ring); }
+        .keyboard-wrapper.finger-zones .key[data-finger="l-middle"] { border-bottom-color: var(--f-l-middle); }
+        .keyboard-wrapper.finger-zones .key[data-finger="l-index"] { border-bottom-color: var(--f-l-index); }
+        .keyboard-wrapper.finger-zones .key[data-finger="thumb"] { border-bottom-color: var(--f-thumb); }
+        .keyboard-wrapper.finger-zones .key[data-finger="r-index"] { border-bottom-color: var(--f-r-index); }
+        .keyboard-wrapper.finger-zones .key[data-finger="r-middle"] { border-bottom-color: var(--f-r-middle); }
+        .keyboard-wrapper.finger-zones .key[data-finger="r-ring"] { border-bottom-color: var(--f-r-ring); }
+        .keyboard-wrapper.finger-zones .key[data-finger="r-pinky"] { border-bottom-color: var(--f-r-pinky); }
 
-        /* Next Key Guide Highlight */
+        .finger-legend {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding-top: 6px;
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+        }
+
+        .keyboard-wrapper.finger-zones .finger-legend { display: flex; }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .legend-swatch {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+        }
+
+        /* Active Next-Key & Shift Highlights */
         .key.next-key {
-            background: linear-gradient(180deg, rgba(6, 182, 212, 0.28) 0%, rgba(6, 182, 212, 0.12) 100%);
-            border-color: var(--accent-cyan);
+            background: linear-gradient(180deg, rgba(6, 182, 212, 0.34) 0%, rgba(6, 182, 212, 0.16) 100%);
+            border-color: var(--accent-primary);
             color: #ffffff;
-            box-shadow: 0 0 16px rgba(6, 182, 212, 0.4), 0 3px 6px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 0 18px var(--accent-primary-glow);
+        }
+
+        [data-theme="daylight"] .key.next-key {
+            background: linear-gradient(180deg, #bae6fd 0%, #7dd3fc 100%);
+            color: #0f172a;
         }
 
         .key.next-shift {
-            background: linear-gradient(180deg, rgba(245, 158, 11, 0.25) 0%, rgba(245, 158, 11, 0.1) 100%);
+            background: linear-gradient(180deg, rgba(245, 158, 11, 0.32) 0%, rgba(245, 158, 11, 0.14) 100%);
             border-color: var(--accent-amber);
             color: var(--accent-amber);
             box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
         }
 
-        /* Live Depressed States */
+        /* Tactile 3D Press & Feedback */
         .key.pressed {
             transform: translateY(3px);
             border-bottom-width: 1px;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
         }
 
         .key.key-correct {
             background: linear-gradient(180deg, #10b981 0%, #059669 100%) !important;
             border-color: #34d399 !important;
             color: #ffffff !important;
-            box-shadow: 0 0 20px rgba(16, 185, 129, 0.65) !important;
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.6) !important;
         }
 
         .key.key-wrong {
             background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%) !important;
             border-color: #f87171 !important;
             color: #ffffff !important;
-            box-shadow: 0 0 20px rgba(239, 68, 68, 0.65) !important;
+            box-shadow: 0 0 18px rgba(239, 68, 68, 0.6) !important;
+            animation: keyShake 0.2s ease;
+        }
+
+        @keyframes keyShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-3px); }
+            75% { transform: translateX(3px); }
         }
 
         /* ==========================================================================
-           6. RESULTS DASHBOARD (OVERLAY / VIEW)
+           7. EXECUTIVE ANALYTICS & RESULTS MODAL
            ========================================================================== */
-        .results-panel {
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 8, 15, 0.72);
+            backdrop-filter: blur(8px);
             display: none;
-            flex-direction: column;
-            gap: 22px;
-            background: var(--bg-surface-glass);
-            backdrop-filter: blur(18px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 100;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-backdrop.visible { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .results-modal {
+            width: 100%;
+            max-width: 980px;
+            max-height: 92vh;
+            overflow-y: auto;
+            background: var(--bg-surface);
             border: 1px solid var(--border-strong);
             border-radius: var(--radius-lg);
-            padding: 30px 36px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-            animation: fadeInUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .results-panel.visible {
+            padding: 26px 32px;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
             display: flex;
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(16px); }
-            to { opacity: 1; transform: translateY(0); }
+            flex-direction: column;
+            gap: 20px;
         }
 
         .results-header {
@@ -571,17 +859,17 @@
             align-items: center;
             justify-content: space-between;
             border-bottom: 1px solid var(--border-subtle);
-            padding-bottom: 16px;
+            padding-bottom: 14px;
         }
 
         .results-title h2 {
-            font-size: 1.5rem;
+            font-size: 1.45rem;
             font-weight: 800;
             color: var(--text-primary);
         }
 
         .results-title p {
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             color: var(--text-secondary);
             margin-top: 3px;
         }
@@ -589,43 +877,39 @@
         .pb-badge {
             display: none;
             align-items: center;
-            gap: 8px;
-            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(245, 158, 11, 0.08));
+            gap: 7px;
+            background: rgba(245, 158, 11, 0.15);
             border: 1px solid var(--accent-amber);
             color: var(--accent-amber);
-            padding: 8px 16px;
+            padding: 7px 14px;
             border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            box-shadow: 0 0 20px rgba(245, 158, 11, 0.25);
+            font-size: 0.8rem;
+            font-weight: 800;
         }
 
-        .pb-badge.visible {
-            display: inline-flex;
-        }
+        .pb-badge.visible { display: inline-flex; }
 
         .results-grid {
             display: grid;
-            grid-template-columns: 280px 1fr;
-            gap: 24px;
-            align-items: stretch;
+            grid-template-columns: 290px 1fr;
+            gap: 20px;
         }
 
-        .results-stats-col {
+        .stats-col {
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 10px;
         }
 
         .big-stat {
-            background: rgba(13, 17, 23, 0.65);
+            background: var(--bg-main);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-md);
-            padding: 18px 22px;
+            padding: 14px 18px;
         }
 
         .big-stat .label {
-            font-size: 0.78rem;
+            font-size: 0.72rem;
             text-transform: uppercase;
             letter-spacing: 1px;
             color: var(--text-secondary);
@@ -634,48 +918,48 @@
 
         .big-stat .val {
             font-family: var(--font-mono);
-            font-size: 3.1rem;
+            font-size: 2.7rem;
             font-weight: 800;
             line-height: 1.1;
-            margin-top: 4px;
+            margin-top: 2px;
         }
 
-        .big-stat.primary .val { color: var(--accent-cyan); }
+        .big-stat.primary .val { color: var(--accent-primary); }
         .big-stat.secondary .val { color: var(--accent-emerald); }
 
-        .mini-stats-row {
+        .mini-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
+            gap: 10px;
         }
 
         .mini-stat {
-            background: rgba(13, 17, 23, 0.65);
+            background: var(--bg-main);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-sm);
-            padding: 12px 14px;
+            padding: 10px 12px;
         }
 
         .mini-stat .label {
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             color: var(--text-secondary);
             text-transform: uppercase;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .mini-stat .val {
             font-family: var(--font-mono);
-            font-size: 1.25rem;
-            font-weight: 700;
+            font-size: 1.15rem;
+            font-weight: 800;
             color: var(--text-primary);
-            margin-top: 4px;
+            margin-top: 3px;
         }
 
-        .chart-container {
-            background: rgba(13, 17, 23, 0.65);
+        .chart-card {
+            background: var(--bg-main);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-md);
-            padding: 18px 20px;
+            padding: 16px 18px;
             display: flex;
             flex-direction: column;
             position: relative;
@@ -685,11 +969,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .chart-header span {
-            font-size: 0.8rem;
+            font-size: 0.76rem;
             font-weight: 700;
             color: var(--text-secondary);
             text-transform: uppercase;
@@ -698,22 +982,22 @@
 
         .chart-legend {
             display: flex;
-            gap: 14px;
-            font-size: 0.75rem;
+            gap: 12px;
+            font-size: 0.72rem;
             color: var(--text-secondary);
         }
 
         .legend-dot {
             display: inline-block;
-            width: 9px;
-            height: 9px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
-            margin-right: 5px;
+            margin-right: 4px;
         }
 
         .canvas-wrap {
             flex: 1;
-            min-height: 220px;
+            min-height: 210px;
             position: relative;
         }
 
@@ -726,50 +1010,93 @@
         #chart-tooltip {
             position: absolute;
             pointer-events: none;
-            background: #0d1117;
+            background: var(--bg-surface);
             border: 1px solid var(--border-strong);
             border-radius: 8px;
-            padding: 8px 12px;
+            padding: 7px 11px;
             font-family: var(--font-mono);
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             color: var(--text-primary);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
             opacity: 0;
-            transition: opacity 0.12s ease;
+            transition: opacity 0.1s ease;
             z-index: 10;
+        }
+
+        /* Weak Keys Section */
+        .weak-keys-box {
+            background: var(--bg-main);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .weak-keys-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .weak-keys-list {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .weak-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--accent-coral-bg);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: var(--accent-coral);
+            padding: 4px 10px;
+            border-radius: 7px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .weak-chip span.count {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            opacity: 0.85;
         }
 
         .results-actions {
             display: flex;
             justify-content: flex-end;
-            gap: 14px;
-            padding-top: 6px;
+            gap: 12px;
         }
 
         .btn-primary, .btn-secondary {
-            padding: 12px 24px;
+            padding: 10px 20px;
             border-radius: 10px;
             font-family: var(--font-sans);
-            font-size: 0.9rem;
+            font-size: 0.86rem;
             font-weight: 700;
             cursor: pointer;
             border: none;
-            transition: all 0.18s ease;
+            transition: all 0.16s ease;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--accent-cyan), #0284c7);
+            background: linear-gradient(135deg, var(--accent-primary), #0284c7);
             color: #ffffff;
-            box-shadow: 0 6px 20px var(--accent-cyan-glow);
+            box-shadow: 0 4px 16px var(--accent-primary-glow);
         }
 
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 26px rgba(6, 182, 212, 0.5);
-        }
+        .btn-primary:hover { transform: translateY(-1px); }
 
         .btn-secondary {
             background: var(--bg-elevated);
@@ -777,260 +1104,279 @@
             border: 1px solid var(--border-strong);
         }
 
-        .btn-secondary:hover {
-            background: #2b313a;
-            transform: translateY(-2px);
-        }
+        .btn-secondary:hover { transform: translateY(-1px); }
 
-        /* ==========================================================================
-           7. FOOTER & UTILITIES
-           ========================================================================== */
         footer {
             width: 100%;
-            max-width: 1180px;
+            max-width: 1140px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-top: 14px;
-            font-size: 0.76rem;
+            padding-top: 10px;
+            font-size: 0.72rem;
             color: var(--text-muted);
         }
 
-        .hidden {
-            display: none !important;
-        }
-
-        /* Responsive fallback for smaller desktop windows */
-        @media (max-width: 900px) {
-            .results-grid {
-                grid-template-columns: 1fr;
-            }
-            .hud-row {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .key {
-                height: 42px;
-                font-size: 0.72rem;
-                min-width: 28px;
-            }
+        @media (max-width: 920px) {
+            .hud-row { grid-template-columns: repeat(2, 1fr); }
+            .results-grid { grid-template-columns: 1fr; }
+            .key { height: 42px; min-width: 26px; }
         }
     </style>
 </head>
 <body>
 
+    <div class="mobile-notice">
+        TypeMaster Pro Studio is engineered for PC &amp; Desktop Physical Keyboards. For the full experience, please open on a PC.
+    </div>
+
     <div class="app-shell">
-        <!-- HEADER & MODE CONTROLS -->
+        <!-- HEADER & STUDIO CONTROLS -->
         <header>
-            <div class="brand">
-                <div class="brand-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="4" width="20" height="16" rx="3"></rect>
-                        <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"></path>
-                    </svg>
+            <div class="header-top">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                            <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"></path>
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <h1>TypeMaster Pro Studio</h1>
+                        <span>EN &amp; বাংলা Built-in Keyboard Engine</span>
+                    </div>
                 </div>
-                <div class="brand-text">
-                    <h1>TypeMaster Pro</h1>
-                    <span>PC Precision Speed Engine</span>
+
+                <!-- Language / Layout Switcher -->
+                <div class="pill-group" id="lang-switcher" title="Select Language & Keyboard Layout">
+                    <button class="pill-btn active" data-lang="en">English (QWERTY)</button>
+                    <button class="pill-btn" data-lang="bn-probhat">বাংলা (Probhat)</button>
+                    <button class="pill-btn" data-lang="bn-bijoy">বাংলা (Bijoy)</button>
+                </div>
+
+                <!-- Studio Theme Switcher -->
+                <div class="pill-group" id="theme-switcher" title="Switch Studio Theme">
+                    <button class="pill-btn active" data-theme="obsidian">Obsidian</button>
+                    <button class="pill-btn" data-theme="carbon">Carbon</button>
+                    <button class="pill-btn" data-theme="daylight">Daylight</button>
                 </div>
             </div>
 
-            <div class="controls-bar">
-                <!-- Time Mode Selector -->
-                <div class="pill-group" id="time-modes" title="Select Test Duration">
-                    <button class="pill-btn" data-time="15">15s</button>
-                    <button class="pill-btn active" data-time="30">30s</button>
-                    <button class="pill-btn" data-time="60">60s</button>
-                    <button class="pill-btn" data-time="120">120s</button>
+            <div class="header-bottom">
+                <div class="toolbar-group">
+                    <!-- Test Mode Type -->
+                    <div class="pill-group" id="mode-type-group">
+                        <button class="pill-btn active" data-type="time">Time</button>
+                        <button class="pill-btn" data-type="words">Words</button>
+                        <button class="pill-btn" data-type="quotes">Quotes</button>
+                    </div>
+
+                    <!-- Mode Sub-values (15s/30s/60s/120s or 25/50/100 words) -->
+                    <div class="pill-group" id="mode-value-group">
+                        <button class="pill-btn" data-val="15">15s</button>
+                        <button class="pill-btn active" data-val="30">30s</button>
+                        <button class="pill-btn" data-val="60">60s</button>
+                        <button class="pill-btn" data-val="120">120s</button>
+                    </div>
+
+                    <!-- Content Difficulty / Category -->
+                    <div class="pill-group" id="content-group">
+                        <button class="pill-btn active" data-content="standard">Standard</button>
+                        <button class="pill-btn" data-content="punct">Punct &amp; Caps</button>
+                        <button class="pill-btn" data-content="code">Code &amp; Num</button>
+                    </div>
                 </div>
 
-                <!-- Content Mode Selector -->
-                <div class="pill-group" id="content-modes" title="Select Content Type">
-                    <button class="pill-btn active" data-mode="words">Words</button>
-                    <button class="pill-btn" data-mode="punctuation">Punctuation</button>
-                    <button class="pill-btn" data-mode="quotes">Quotes</button>
-                    <button class="pill-btn" data-mode="code">Code</button>
+                <div class="toolbar-group">
+                    <button class="icon-btn active" id="btn-guide" title="Toggle Next Key Guide">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                        <span>Key Guide</span>
+                    </button>
+                    <button class="icon-btn active" id="btn-sound" title="Toggle Mechanical Sound">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                        <span>Sound</span>
+                    </button>
+                    <button class="icon-btn" id="btn-zones" title="Toggle Touch-Typing Finger Zones">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/></svg>
+                        <span>Zones</span>
+                    </button>
+                    <button class="icon-btn" id="btn-restart" title="Restart Test (Esc)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                        <span>Restart</span>
+                    </button>
                 </div>
-
-                <!-- Sound Toggle -->
-                <button class="icon-btn active" id="btn-sound" title="Toggle Mechanical Keyboard Sound">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-                    </svg>
-                    <span>Sound</span>
-                </button>
-
-                <!-- Finger Zones Toggle -->
-                <button class="icon-btn" id="btn-zones" title="Toggle Touch-Typing Finger Zones">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path>
-                        <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path>
-                        <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"></path>
-                        <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
-                    </svg>
-                    <span>Zones</span>
-                </button>
-
-                <!-- Restart Button -->
-                <button class="icon-btn" id="btn-restart" title="Restart Test (Esc)">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-                        <path d="M3 3v5h5"></path>
-                    </svg>
-                    <span>Restart</span>
-                </button>
             </div>
         </header>
 
-        <!-- MAIN TEST WORKSPACE -->
-        <main id="test-workspace" style="display: flex; flex-direction: column; gap: 18px;">
-            <!-- LIVE HUD -->
-            <section class="hud-row">
-                <div class="hud-card wpm">
-                    <span class="hud-label">Live WPM</span>
-                    <span class="hud-value" id="hud-wpm">0</span>
-                </div>
-                <div class="hud-card acc">
-                    <span class="hud-label">Accuracy</span>
-                    <span class="hud-value" id="hud-acc">100%</span>
-                </div>
-                <div class="hud-card time">
-                    <span class="hud-label">Time Left</span>
-                    <span class="hud-value" id="hud-time">30s</span>
-                </div>
-                <div class="hud-card err">
-                    <span class="hud-label">Errors</span>
-                    <span class="hud-value" id="hud-err">0</span>
-                </div>
-            </section>
+        <!-- LIVE TELEMETRY HUD -->
+        <section class="hud-row">
+            <div class="hud-card wpm">
+                <span class="hud-label">Net WPM</span>
+                <span class="hud-value" id="hud-wpm">0</span>
+            </div>
+            <div class="hud-card acc">
+                <span class="hud-label">Accuracy</span>
+                <span class="hud-value" id="hud-acc">100%</span>
+            </div>
+            <div class="hud-card time">
+                <span class="hud-label" id="hud-time-label">Time Left</span>
+                <span class="hud-value" id="hud-time">30s</span>
+            </div>
+            <div class="hud-card streak">
+                <span class="hud-label">Streak</span>
+                <span class="hud-value" id="hud-streak">0</span>
+            </div>
+            <div class="hud-card spark">
+                <span class="hud-label">Live WPM Sparkline</span>
+                <canvas id="sparkline-canvas"></canvas>
+            </div>
+        </section>
 
-            <!-- STATUS & CAPS LOCK STRIP -->
-            <div class="status-strip">
+        <!-- TYPING ARENA -->
+        <section class="typing-arena focused" id="typing-arena">
+            <div class="arena-topbar">
                 <div class="caps-warning" id="caps-warning">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-                    </svg>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
                     CAPS LOCK IS ON
                 </div>
                 <div class="shortcut-hint">
-                    <span><span class="kbd-badge">Esc</span> Quick Restart</span>
+                    <span><span class="kbd-badge">Esc</span> or <span class="kbd-badge">Tab</span>+<span class="kbd-badge">Enter</span> Restart</span>
                     <span><span class="kbd-badge">Backspace</span> Fix Typo</span>
                 </div>
             </div>
 
-            <!-- TYPING ARENA -->
-            <section class="typing-arena focused" id="typing-arena">
-                <div class="typing-viewport" id="typing-viewport">
-                    <div class="typing-content" id="typing-content">
-                        <div id="typing-caret"></div>
-                        <div id="text-container"></div>
-                    </div>
+            <div class="typing-viewport" id="typing-viewport">
+                <div class="typing-content" id="typing-content">
+                    <div id="typing-caret"></div>
+                    <div id="text-container"></div>
                 </div>
-                <div class="start-prompt-badge" id="start-badge">Start typing to begin timer...</div>
-            </section>
+            </div>
+            <div class="start-prompt-badge" id="start-badge">Start typing on your PC keyboard...</div>
+        </section>
 
-            <!-- INTERACTIVE PC QWERTY KEYBOARD -->
-            <section class="keyboard-wrapper" id="keyboard">
-                <!-- Row 1: Numbers -->
-                <div class="kb-row">
-                    <div class="key" data-code="Backquote" data-finger="l-pinky"><span class="sub-label">~</span><span class="main-label">`</span></div>
-                    <div class="key" data-code="Digit1" data-finger="l-pinky"><span class="sub-label">!</span><span class="main-label">1</span></div>
-                    <div class="key" data-code="Digit2" data-finger="l-ring"><span class="sub-label">@</span><span class="main-label">2</span></div>
-                    <div class="key" data-code="Digit3" data-finger="l-middle"><span class="sub-label">#</span><span class="main-label">3</span></div>
-                    <div class="key" data-code="Digit4" data-finger="l-index"><span class="sub-label">$</span><span class="main-label">4</span></div>
-                    <div class="key" data-code="Digit5" data-finger="l-index"><span class="sub-label">%</span><span class="main-label">5</span></div>
-                    <div class="key" data-code="Digit6" data-finger="r-index"><span class="sub-label">^</span><span class="main-label">6</span></div>
-                    <div class="key" data-code="Digit7" data-finger="r-index"><span class="sub-label">&amp;</span><span class="main-label">7</span></div>
-                    <div class="key" data-code="Digit8" data-finger="r-middle"><span class="sub-label">*</span><span class="main-label">8</span></div>
-                    <div class="key" data-code="Digit9" data-finger="r-ring"><span class="sub-label">(</span><span class="main-label">9</span></div>
-                    <div class="key" data-code="Digit0" data-finger="r-pinky"><span class="sub-label">)</span><span class="main-label">0</span></div>
-                    <div class="key" data-code="Minus" data-finger="r-pinky"><span class="sub-label">_</span><span class="main-label">-</span></div>
-                    <div class="key" data-code="Equal" data-finger="r-pinky"><span class="sub-label">+</span><span class="main-label">=</span></div>
-                    <div class="key w-20 single-label" data-code="Backspace" data-finger="r-pinky"><span class="main-label">Backspace</span></div>
+        <!-- EXPLICIT "NEXT KEY TO PRESS" GUIDE (লক্ষ্য কী-গাইড) -->
+        <section class="next-key-guide" id="next-key-guide">
+            <div class="guide-left">
+                <span class="guide-tag" id="guide-label">NEXT KEY</span>
+                <div class="guide-target-char" id="guide-char">a</div>
+                <span class="guide-arrow">→</span>
+                <div class="guide-keys-wrap" id="guide-keys-wrap">
+                    <span>Press</span>
+                    <span class="guide-keycap">A</span>
                 </div>
+            </div>
+            <div class="guide-finger-badge" id="guide-finger-badge">
+                <span class="finger-dot" id="guide-finger-dot"></span>
+                <span id="guide-finger-text">Left Pinky</span>
+            </div>
+        </section>
 
-                <!-- Row 2: QWERTY -->
-                <div class="kb-row">
-                    <div class="key w-15 single-label" data-code="Tab" data-finger="l-pinky"><span class="main-label">Tab</span></div>
-                    <div class="key single-label" data-code="KeyQ" data-finger="l-pinky"><span class="main-label">Q</span></div>
-                    <div class="key single-label" data-code="KeyW" data-finger="l-ring"><span class="main-label">W</span></div>
-                    <div class="key single-label" data-code="KeyE" data-finger="l-middle"><span class="main-label">E</span></div>
-                    <div class="key single-label" data-code="KeyR" data-finger="l-index"><span class="main-label">R</span></div>
-                    <div class="key single-label" data-code="KeyT" data-finger="l-index"><span class="main-label">T</span></div>
-                    <div class="key single-label" data-code="KeyY" data-finger="r-index"><span class="main-label">Y</span></div>
-                    <div class="key single-label" data-code="KeyU" data-finger="r-index"><span class="main-label">U</span></div>
-                    <div class="key single-label" data-code="KeyI" data-finger="r-middle"><span class="main-label">I</span></div>
-                    <div class="key single-label" data-code="KeyO" data-finger="r-ring"><span class="main-label">O</span></div>
-                    <div class="key single-label" data-code="KeyP" data-finger="r-pinky"><span class="main-label">P</span></div>
-                    <div class="key" data-code="BracketLeft" data-finger="r-pinky"><span class="sub-label">{</span><span class="main-label">[</span></div>
-                    <div class="key" data-code="BracketRight" data-finger="r-pinky"><span class="sub-label">}</span><span class="main-label">]</span></div>
-                    <div class="key w-15" data-code="Backslash" data-finger="r-pinky"><span class="sub-label">|</span><span class="main-label">\</span></div>
-                </div>
+        <!-- FULL REALISTIC INTERACTIVE PC ANSI KEYBOARD -->
+        <section class="keyboard-wrapper" id="keyboard">
+            <!-- Row 1: Numbers -->
+            <div class="kb-row">
+                <div class="key" data-code="Backquote" data-finger="l-pinky"></div>
+                <div class="key" data-code="Digit1" data-finger="l-pinky"></div>
+                <div class="key" data-code="Digit2" data-finger="l-ring"></div>
+                <div class="key" data-code="Digit3" data-finger="l-middle"></div>
+                <div class="key" data-code="Digit4" data-finger="l-index"></div>
+                <div class="key" data-code="Digit5" data-finger="l-index"></div>
+                <div class="key" data-code="Digit6" data-finger="r-index"></div>
+                <div class="key" data-code="Digit7" data-finger="r-index"></div>
+                <div class="key" data-code="Digit8" data-finger="r-middle"></div>
+                <div class="key" data-code="Digit9" data-finger="r-ring"></div>
+                <div class="key" data-code="Digit0" data-finger="r-pinky"></div>
+                <div class="key" data-code="Minus" data-finger="r-pinky"></div>
+                <div class="key" data-code="Equal" data-finger="r-pinky"></div>
+                <div class="key w-20 special-key" data-code="Backspace" data-finger="r-pinky"><span class="main-label">Backspace</span></div>
+            </div>
+            <!-- Row 2: QWERTY -->
+            <div class="kb-row">
+                <div class="key w-15 special-key" data-code="Tab" data-finger="l-pinky"><span class="main-label">Tab</span></div>
+                <div class="key" data-code="KeyQ" data-finger="l-pinky"></div>
+                <div class="key" data-code="KeyW" data-finger="l-ring"></div>
+                <div class="key" data-code="KeyE" data-finger="l-middle"></div>
+                <div class="key" data-code="KeyR" data-finger="l-index"></div>
+                <div class="key" data-code="KeyT" data-finger="l-index"></div>
+                <div class="key" data-code="KeyY" data-finger="r-index"></div>
+                <div class="key" data-code="KeyU" data-finger="r-index"></div>
+                <div class="key" data-code="KeyI" data-finger="r-middle"></div>
+                <div class="key" data-code="KeyO" data-finger="r-ring"></div>
+                <div class="key" data-code="KeyP" data-finger="r-pinky"></div>
+                <div class="key" data-code="BracketLeft" data-finger="r-pinky"></div>
+                <div class="key" data-code="BracketRight" data-finger="r-pinky"></div>
+                <div class="key w-15" data-code="Backslash" data-finger="r-pinky"></div>
+            </div>
+            <!-- Row 3: Home Row -->
+            <div class="kb-row">
+                <div class="key w-175 special-key" data-code="CapsLock" data-finger="l-pinky"><span class="main-label">Caps</span></div>
+                <div class="key" data-code="KeyA" data-finger="l-pinky"></div>
+                <div class="key" data-code="KeyS" data-finger="l-ring"></div>
+                <div class="key" data-code="KeyD" data-finger="l-middle"></div>
+                <div class="key" data-code="KeyF" data-finger="l-index"></div>
+                <div class="key" data-code="KeyG" data-finger="l-index"></div>
+                <div class="key" data-code="KeyH" data-finger="r-index"></div>
+                <div class="key" data-code="KeyJ" data-finger="r-index"></div>
+                <div class="key" data-code="KeyK" data-finger="r-middle"></div>
+                <div class="key" data-code="KeyL" data-finger="r-ring"></div>
+                <div class="key" data-code="Semicolon" data-finger="r-pinky"></div>
+                <div class="key" data-code="Quote" data-finger="r-pinky"></div>
+                <div class="key w-225 special-key" data-code="Enter" data-finger="r-pinky"><span class="main-label">Enter</span></div>
+            </div>
+            <!-- Row 4: Bottom Row -->
+            <div class="kb-row">
+                <div class="key w-225 special-key" data-code="ShiftLeft" data-finger="l-pinky"><span class="main-label">Shift</span></div>
+                <div class="key" data-code="KeyZ" data-finger="l-pinky"></div>
+                <div class="key" data-code="KeyX" data-finger="l-ring"></div>
+                <div class="key" data-code="KeyC" data-finger="l-middle"></div>
+                <div class="key" data-code="KeyV" data-finger="l-index"></div>
+                <div class="key" data-code="KeyB" data-finger="l-index"></div>
+                <div class="key" data-code="KeyN" data-finger="r-index"></div>
+                <div class="key" data-code="KeyM" data-finger="r-index"></div>
+                <div class="key" data-code="Comma" data-finger="r-middle"></div>
+                <div class="key" data-code="Period" data-finger="r-ring"></div>
+                <div class="key" data-code="Slash" data-finger="r-pinky"></div>
+                <div class="key w-275 special-key" data-code="ShiftRight" data-finger="r-pinky"><span class="main-label">Shift</span></div>
+            </div>
+            <!-- Row 5: Spacebar Row -->
+            <div class="kb-row">
+                <div class="key w-15 special-key" data-code="ControlLeft" data-finger="l-pinky"><span class="main-label">Ctrl</span></div>
+                <div class="key special-key" data-code="MetaLeft" data-finger="thumb"><span class="main-label">Win</span></div>
+                <div class="key w-15 special-key" data-code="AltLeft" data-finger="thumb"><span class="main-label">Alt</span></div>
+                <div class="key w-space special-key" data-code="Space" data-finger="thumb"><span class="main-label">Space</span></div>
+                <div class="key w-15 special-key" data-code="AltRight" data-finger="thumb"><span class="main-label">Alt</span></div>
+                <div class="key special-key" data-code="ContextMenu" data-finger="r-pinky"><span class="main-label">Menu</span></div>
+                <div class="key w-15 special-key" data-code="ControlRight" data-finger="r-pinky"><span class="main-label">Ctrl</span></div>
+            </div>
 
-                <!-- Row 3: Home Row -->
-                <div class="kb-row">
-                    <div class="key w-175 single-label" data-code="CapsLock" data-finger="l-pinky"><span class="main-label">Caps</span></div>
-                    <div class="key single-label" data-code="KeyA" data-finger="l-pinky"><span class="main-label">A</span></div>
-                    <div class="key single-label" data-code="KeyS" data-finger="l-ring"><span class="main-label">S</span></div>
-                    <div class="key single-label" data-code="KeyD" data-finger="l-middle"><span class="main-label">D</span></div>
-                    <div class="key single-label" data-code="KeyF" data-finger="l-index"><span class="main-label">F</span></div>
-                    <div class="key single-label" data-code="KeyG" data-finger="l-index"><span class="main-label">G</span></div>
-                    <div class="key single-label" data-code="KeyH" data-finger="r-index"><span class="main-label">H</span></div>
-                    <div class="key single-label" data-code="KeyJ" data-finger="r-index"><span class="main-label">J</span></div>
-                    <div class="key single-label" data-code="KeyK" data-finger="r-middle"><span class="main-label">K</span></div>
-                    <div class="key single-label" data-code="KeyL" data-finger="r-ring"><span class="main-label">L</span></div>
-                    <div class="key" data-code="Semicolon" data-finger="r-pinky"><span class="sub-label">:</span><span class="main-label">;</span></div>
-                    <div class="key" data-code="Quote" data-finger="r-pinky"><span class="sub-label">"</span><span class="main-label">'</span></div>
-                    <div class="key w-225 single-label" data-code="Enter" data-finger="r-pinky"><span class="main-label">Enter</span></div>
-                </div>
+            <!-- Touch-Typing Finger Zone Legend -->
+            <div class="finger-legend">
+                <span class="legend-item"><i class="legend-swatch" style="background:var(--f-l-pinky)"></i>Pinky</span>
+                <span class="legend-item"><i class="legend-swatch" style="background:var(--f-l-ring)"></i>Ring</span>
+                <span class="legend-item"><i class="legend-swatch" style="background:var(--f-l-middle)"></i>Middle</span>
+                <span class="legend-item"><i class="legend-swatch" style="background:var(--f-l-index)"></i>Left Index</span>
+                <span class="legend-item"><i class="legend-swatch" style="background:var(--f-r-index)"></i>Right Index</span>
+                <span class="legend-item"><i class="legend-swatch" style="background:var(--f-thumb)"></i>Thumbs</span>
+            </div>
+        </section>
+    </div>
 
-                <!-- Row 4: Bottom Row -->
-                <div class="kb-row">
-                    <div class="key w-225 single-label" data-code="ShiftLeft" data-finger="l-pinky"><span class="main-label">Shift</span></div>
-                    <div class="key single-label" data-code="KeyZ" data-finger="l-pinky"><span class="main-label">Z</span></div>
-                    <div class="key single-label" data-code="KeyX" data-finger="l-ring"><span class="main-label">X</span></div>
-                    <div class="key single-label" data-code="KeyC" data-finger="l-middle"><span class="main-label">C</span></div>
-                    <div class="key single-label" data-code="KeyV" data-finger="l-index"><span class="main-label">V</span></div>
-                    <div class="key single-label" data-code="KeyB" data-finger="l-index"><span class="main-label">B</span></div>
-                    <div class="key single-label" data-code="KeyN" data-finger="r-index"><span class="main-label">N</span></div>
-                    <div class="key single-label" data-code="KeyM" data-finger="r-index"><span class="main-label">M</span></div>
-                    <div class="key" data-code="Comma" data-finger="r-middle"><span class="sub-label">&lt;</span><span class="main-label">,</span></div>
-                    <div class="key" data-code="Period" data-finger="r-ring"><span class="sub-label">&gt;</span><span class="main-label">.</span></div>
-                    <div class="key" data-code="Slash" data-finger="r-pinky"><span class="sub-label">?</span><span class="main-label">/</span></div>
-                    <div class="key w-275 single-label" data-code="ShiftRight" data-finger="r-pinky"><span class="main-label">Shift</span></div>
-                </div>
-
-                <!-- Row 5: Spacebar Row -->
-                <div class="kb-row">
-                    <div class="key w-15 single-label" data-code="ControlLeft" data-finger="l-pinky"><span class="main-label">Ctrl</span></div>
-                    <div class="key single-label" data-code="MetaLeft" data-finger="thumb"><span class="main-label">Win</span></div>
-                    <div class="key w-15 single-label" data-code="AltLeft" data-finger="thumb"><span class="main-label">Alt</span></div>
-                    <div class="key w-space single-label" data-code="Space" data-finger="thumb"><span class="main-label">Space</span></div>
-                    <div class="key w-15 single-label" data-code="AltRight" data-finger="thumb"><span class="main-label">Alt</span></div>
-                    <div class="key single-label" data-code="ContextMenu" data-finger="r-pinky"><span class="main-label">Menu</span></div>
-                    <div class="key w-15 single-label" data-code="ControlRight" data-finger="r-pinky"><span class="main-label">Ctrl</span></div>
-                </div>
-            </section>
-        </main>
-
-        <!-- RESULTS DASHBOARD -->
-        <section class="results-panel" id="results-panel">
+    <!-- EXECUTIVE ANALYTICS & RESULTS MODAL -->
+    <div class="modal-backdrop" id="results-modal-backdrop">
+        <div class="results-modal">
             <div class="results-header">
                 <div class="results-title">
-                    <h2>Session Complete</h2>
-                    <p id="res-subtitle">30s • Common English Words</p>
+                    <h2>Session Analytics</h2>
+                    <p id="res-subtitle">English (QWERTY) • 30s • Standard</p>
                 </div>
                 <div class="pb-badge" id="pb-badge">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
-                    </svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                     NEW PERSONAL BEST!
                 </div>
             </div>
 
             <div class="results-grid">
-                <div class="results-stats-col">
+                <div class="stats-col">
                     <div class="big-stat primary">
                         <div class="label">Net WPM</div>
                         <div class="val" id="res-wpm">0</div>
@@ -1039,27 +1385,36 @@
                         <div class="label">Accuracy</div>
                         <div class="val" id="res-acc">100%</div>
                     </div>
-                    <div class="mini-stats-row">
+                    <div class="mini-grid">
                         <div class="mini-stat">
                             <div class="label">Raw WPM</div>
                             <div class="val" id="res-raw">0</div>
                         </div>
                         <div class="mini-stat">
+                            <div class="label">Consistency</div>
+                            <div class="val" id="res-consistency">100%</div>
+                        </div>
+                        <div class="mini-stat">
                             <div class="label">Personal Best</div>
                             <div class="val" id="res-pb">0</div>
                         </div>
+                        <div class="mini-stat">
+                            <div class="label">Max Streak</div>
+                            <div class="val" id="res-streak">0</div>
+                        </div>
                     </div>
                     <div class="mini-stat">
-                        <div class="label">Keystrokes (Correct / Error / Total)</div>
-                        <div class="val" id="res-chars" style="font-size: 1.05rem;">0 / 0 / 0</div>
+                        <div class="label">Characters (Correct / Error / Total)</div>
+                        <div class="val" id="res-chars" style="font-size: 0.98rem;">0 / 0 / 0</div>
                     </div>
                 </div>
 
-                <div class="chart-container">
+                <div class="chart-card">
                     <div class="chart-header">
-                        <span>Performance Timeline</span>
+                        <span>Per-Second Telemetry</span>
                         <div class="chart-legend">
-                            <span><i class="legend-dot" style="background: var(--accent-cyan);"></i>Net WPM</span>
+                            <span><i class="legend-dot" style="background: var(--accent-primary);"></i>Net WPM</span>
+                            <span><i class="legend-dot" style="background: var(--text-secondary);"></i>Raw WPM</span>
                             <span><i class="legend-dot" style="background: var(--accent-coral);"></i>Errors</span>
                         </div>
                     </div>
@@ -1070,137 +1425,94 @@
                 </div>
             </div>
 
-            <div class="results-actions">
-                <button class="btn-secondary" id="btn-play-again">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-                        <path d="M3 3v5h5"></path>
-                    </svg>
-                    Play Again
-                </button>
-                <button class="btn-primary" id="btn-next-test">
-                    Next Test
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                        <path d="M5 12h14M12 5l7 7-7 7"></path>
-                    </svg>
-                </button>
+            <!-- Weak / Missed Keys Analysis -->
+            <div class="weak-keys-box">
+                <span class="weak-keys-title">Weak / Missed Keys</span>
+                <div class="weak-keys-list" id="weak-keys-list">
+                    <span style="font-size:0.82rem;color:var(--accent-emerald);font-weight:600;">Flawless! Zero missed keys.</span>
+                </div>
             </div>
-        </section>
+
+            <div class="results-actions">
+                <button class="btn-secondary" id="btn-modal-restart">Restart Same Text</button>
+                <button class="btn-primary" id="btn-modal-next">Practice Weak Keys / New Text →</button>
+            </div>
+        </div>
     </div>
 
     <footer>
-        <span>TypeMaster Pro • Designed exclusively for Desktop &amp; Mechanical Keyboards</span>
-        <span>100% Client-Side • Accurate Standard 5-Char WPM Formula</span>
+        <span>TypeMaster Pro Studio • 100% Self-Contained PC Typing Engine</span>
+        <span>Built-in English QWERTY, বাংলা Probhat &amp; বাংলা Bijoy Unicode</span>
     </footer>
 
     <script>
         /* ==========================================================================
-           1. WORD BANKS & CONTENT GENERATORS
+           1. PHYSICAL KEYBOARD LAYOUT DEFINITIONS (EN, BN-PROBHAT, BN-BIJOY)
            ========================================================================== */
-        const WORD_BANK = [
-            "the", "be", "to", "of", "and", "a", "in", "that", "have", "it", "for", "not", "on", "with", "he", "as",
-            "you", "do", "at", "this", "but", "his", "by", "from", "they", "we", "say", "her", "she", "or", "an",
-            "will", "my", "one", "all", "would", "there", "their", "what", "so", "up", "out", "if", "about", "who",
-            "get", "which", "go", "me", "when", "make", "can", "like", "time", "no", "just", "him", "know", "take",
-            "people", "into", "year", "your", "good", "some", "could", "them", "see", "other", "than", "then", "now",
-            "look", "only", "come", "its", "over", "think", "also", "back", "after", "use", "two", "how", "our", "work",
-            "first", "well", "way", "even", "new", "want", "because", "any", "these", "give", "day", "most", "us",
-            "system", "program", "design", "modern", "speed", "keyboard", "precision", "focus", "future", "create",
-            "energy", "matrix", "stream", "signal", "logic", "memory", "screen", "window", "render", "engine", "build",
-            "fast", "clean", "sharp", "fluid", "motion", "rhythm", "smooth", "steady", "bright", "digital", "neural"
-        ];
-
-        const QUOTES_BANK = [
-            "The only way to do great work is to love what you do. Stay hungry, stay foolish, and keep building.",
-            "Simplicity is prerequisite for reliability. Good design is as little design as possible.",
-            "First, solve the problem. Then, write the code. Clean architecture makes complex systems effortless.",
-            "Speed is a byproduct of accuracy. When your fingers know the path, rhythm naturally follows.",
-            "Technology is best when it brings people together and turns imagination into something tangible.",
-            "Precision beats power, and timing beats speed. Master the fundamentals before chasing records."
-        ];
-
-        const CODE_SNIPPETS = [
-            "const calculateWPM = (chars, mins) => Math.max(0, Math.round((chars / 5) / mins));",
-            "function debounce(fn, delay) { let timer; return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), delay); }; }",
-            "const matrix = Array.from({ length: 4 }, (_, i) => i * 2 + 1).filter(n => n > 2);",
-            "if (response.ok && data.status === 200) { console.log('Sync complete:', data.id); }",
-            "export default class Engine { constructor(fps = 60) { this.fps = fps; this.active = true; } }",
-            "const sum = numbers.reduce((acc, curr) => acc + curr, 0); return sum / numbers.length;"
-        ];
-
-        function generateText(mode) {
-            if (mode === 'words') {
-                const arr = [];
-                for (let i = 0; i < 95; i++) {
-                    arr.push(WORD_BANK[Math.floor(Math.random() * WORD_BANK.length)]);
+        const LAYOUTS = {
+            'en': {
+                name: 'English (QWERTY)',
+                isBangla: false,
+                map: {
+                    Backquote: ['`', '~'], Digit1: ['1', '!'], Digit2: ['2', '@'], Digit3: ['3', '#'], Digit4: ['4', '$'],
+                    Digit5: ['5', '%'], Digit6: ['6', '^'], Digit7: ['7', '&'], Digit8: ['8', '*'], Digit9: ['9', '('],
+                    Digit0: ['0', ')'], Minus: ['-', '_'], Equal: ['=', '+'],
+                    KeyQ: ['q', 'Q'], KeyW: ['w', 'W'], KeyE: ['e', 'E'], KeyR: ['r', 'R'], KeyT: ['t', 'T'],
+                    KeyY: ['y', 'Y'], KeyU: ['u', 'U'], KeyI: ['i', 'I'], KeyO: ['o', 'O'], KeyP: ['p', 'P'],
+                    BracketLeft: ['[', '{'], BracketRight: [']', '}'], Backslash: ['\\', '|'],
+                    KeyA: ['a', 'A'], KeyS: ['s', 'S'], KeyD: ['d', 'D'], KeyF: ['f', 'F'], KeyG: ['g', 'G'],
+                    KeyH: ['h', 'H'], KeyJ: ['j', 'J'], KeyK: ['k', 'K'], KeyL: ['l', 'L'], Semicolon: [';', ':'], Quote: ["'", '"'],
+                    KeyZ: ['z', 'Z'], KeyX: ['x', 'X'], KeyC: ['c', 'C'], KeyV: ['v', 'V'], KeyB: ['b', 'B'],
+                    KeyN: ['n', 'N'], KeyM: ['m', 'M'], Comma: [',', '<'], Period: ['.', '>'], Slash: ['/', '?'],
+                    Space: [' ', ' ']
                 }
-                return arr.join(' ');
-            }
-            if (mode === 'punctuation') {
-                const punct = [',', '.', '!', '?', ';', ':'];
-                const arr = [];
-                for (let i = 0; i < 80; i++) {
-                    let w = WORD_BANK[Math.floor(Math.random() * WORD_BANK.length)];
-                    if (i === 0 || Math.random() < 0.16) {
-                        w = w.charAt(0).toUpperCase() + w.slice(1);
-                    }
-                    if (Math.random() < 0.12) {
-                        w = String(Math.floor(Math.random() * 999) + 1);
-                    } else if (Math.random() < 0.22) {
-                        w += punct[Math.floor(Math.random() * punct.length)];
-                    }
-                    arr.push(w);
+            },
+            'bn-probhat': {
+                name: 'বাংলা (Probhat)',
+                isBangla: true,
+                map: {
+                    Backquote: ['`', 'ঁ'], Digit1: ['১', '!'], Digit2: ['২', '@'], Digit3: ['৩', '#'], Digit4: ['৪', '৳'],
+                    Digit5: ['৫', '%'], Digit6: ['৬', '^'], Digit7: ['৭', 'ঞ'], Digit8: ['৮', 'ৎ'], Digit9: ['৯', '('],
+                    Digit0: ['০', ')'], Minus: ['-', '_'], Equal: ['=', '+'],
+                    KeyQ: ['দ', 'ধ'], KeyW: ['ূ', 'ঊ'], KeyE: ['ী', 'ঈ'], KeyR: ['র', 'ড়'], KeyT: ['ট', 'ঠ'],
+                    KeyY: ['এ', 'ঐ'], KeyU: ['ু', 'উ'], KeyI: ['ি', 'ই'], KeyO: ['ও', 'ঔ'], KeyP: ['প', 'ফ'],
+                    BracketLeft: ['ে', 'ৈ'], BracketRight: ['ো', 'ৌ'], Backslash: ['\\', '।'],
+                    KeyA: ['া', 'অ'], KeyS: ['স', 'ষ'], KeyD: ['ড', 'ঢ'], KeyF: ['ত', 'থ'], KeyG: ['গ', 'ঘ'],
+                    KeyH: ['হ', 'ঃ'], KeyJ: ['জ', 'ঝ'], KeyK: ['ক', 'খ'], KeyL: ['ল', 'ং'], Semicolon: [';', ':'], Quote: ["'", '"'],
+                    KeyZ: ['য়', 'য'], KeyX: ['শ', 'ৃ'], KeyC: ['চ', 'ছ'], KeyV: ['আ', 'ঋ'], KeyB: ['ব', 'ভ'],
+                    KeyN: ['ন', 'ণ'], KeyM: ['ম', 'ঙ'], Comma: [',', '<'], Period: ['।', '.'], Slash: ['্', '?'],
+                    Space: [' ', ' ']
                 }
-                return arr.join(' ');
+            },
+            'bn-bijoy': {
+                name: 'বাংলা (Bijoy)',
+                isBangla: true,
+                map: {
+                    Backquote: ['`', 'ঁ'], Digit1: ['১', '!'], Digit2: ['২', 'ঈ'], Digit3: ['৩', 'ঊ'], Digit4: ['৪', 'ঐ'],
+                    Digit5: ['৫', 'ঔ'], Digit6: ['৬', 'ঃ'], Digit7: ['৭', 'ৎ'], Digit8: ['৮', 'ঋ'], Digit9: ['৯', '('],
+                    Digit0: ['০', ')'], Minus: ['-', '_'], Equal: ['=', '+'],
+                    KeyQ: ['ঙ', 'ং'], KeyW: ['য', 'য়'], KeyE: ['ড', 'ঢ'], KeyR: ['প', 'ফ'], KeyT: ['ট', 'ঠ'],
+                    KeyY: ['চ', 'ছ'], KeyU: ['জ', 'ঝ'], KeyI: ['হ', 'ঞ'], KeyO: ['গ', 'ঘ'], KeyP: ['ড়', 'ঢ়'],
+                    BracketLeft: ['ৈ', 'ই'], BracketRight: ['ো', 'উ'], Backslash: ['\\', '|'],
+                    KeyA: ['ৃ', 'অ'], KeyS: ['ু', 'ূ'], KeyD: ['ি', 'ী'], KeyF: ['া', 'আ'], KeyG: ['্', '।'],
+                    KeyH: ['ব', 'ভ'], KeyJ: ['ক', 'খ'], KeyK: ['ত', 'থ'], KeyL: ['দ', 'ধ'], Semicolon: [';', ':'], Quote: ["'", '"'],
+                    KeyZ: ['য়', 'য'], KeyX: ['ও', 'ৌ'], KeyC: ['ে', 'এ'], KeyV: ['র', 'ল'], KeyB: ['ন', 'ণ'],
+                    KeyN: ['স', 'ষ'], KeyM: ['ম', 'শ'], Comma: [',', '<'], Period: ['.', '>'], Slash: ['?', '/'],
+                    Space: [' ', ' ']
+                }
             }
-            if (mode === 'quotes') {
-                const shuffled = [...QUOTES_BANK].sort(() => Math.random() - 0.5);
-                return shuffled.join(' ');
-            }
-            if (mode === 'code') {
-                const shuffled = [...CODE_SNIPPETS].sort(() => Math.random() - 0.5);
-                return shuffled.join(' ');
-            }
-            return WORD_BANK.slice(0, 60).join(' ');
-        }
-
-        /* ==========================================================================
-           2. CHARACTER TO PHYSICAL KEYCODE MAP (FOR NEXT-KEY GUIDE)
-           ========================================================================== */
-        const CHAR_TO_KEY = {
-            '`': { code: 'Backquote', shift: false }, '~': { code: 'Backquote', shift: true },
-            '1': { code: 'Digit1', shift: false }, '!': { code: 'Digit1', shift: true },
-            '2': { code: 'Digit2', shift: false }, '@': { code: 'Digit2', shift: true },
-            '3': { code: 'Digit3', shift: false }, '#': { code: 'Digit3', shift: true },
-            '4': { code: 'Digit4', shift: false }, '$': { code: 'Digit4', shift: true },
-            '5': { code: 'Digit5', shift: false }, '%': { code: 'Digit5', shift: true },
-            '6': { code: 'Digit6', shift: false }, '^': { code: 'Digit6', shift: true },
-            '7': { code: 'Digit7', shift: false }, '&': { code: 'Digit7', shift: true },
-            '8': { code: 'Digit8', shift: false }, '*': { code: 'Digit8', shift: true },
-            '9': { code: 'Digit9', shift: false }, '(': { code: 'Digit9', shift: true },
-            '0': { code: 'Digit0', shift: false }, ')': { code: 'Digit0', shift: true },
-            '-': { code: 'Minus', shift: false }, '_': { code: 'Minus', shift: true },
-            '=': { code: 'Equal', shift: false }, '+': { code: 'Equal', shift: true },
-            '[': { code: 'BracketLeft', shift: false }, '{': { code: 'BracketLeft', shift: true },
-            ']': { code: 'BracketRight', shift: false }, '}': { code: 'BracketRight', shift: true },
-            '\\': { code: 'Backslash', shift: false }, '|': { code: 'Backslash', shift: true },
-            ';': { code: 'Semicolon', shift: false }, ':': { code: 'Semicolon', shift: true },
-            "'": { code: 'Quote', shift: false }, '"': { code: 'Quote', shift: true },
-            ',': { code: 'Comma', shift: false }, '<': { code: 'Comma', shift: true },
-            '.': { code: 'Period', shift: false }, '>': { code: 'Period', shift: true },
-            '/': { code: 'Slash', shift: false }, '?': { code: 'Slash', shift: true },
-            ' ': { code: 'Space', shift: false }
         };
 
-        // Add A-Z and a-z
-        for (let i = 65; i <= 90; i++) {
-            const upper = String.fromCharCode(i);
-            const lower = upper.toLowerCase();
-            CHAR_TO_KEY[lower] = { code: 'Key' + upper, shift: false };
-            CHAR_TO_KEY[upper] = { code: 'Key' + upper, shift: true };
-        }
+        const PHYSICAL_LABEL = {
+            Backquote: '`', Digit1: '1', Digit2: '2', Digit3: '3', Digit4: '4', Digit5: '5',
+            Digit6: '6', Digit7: '7', Digit8: '8', Digit9: '9', Digit0: '0', Minus: '-', Equal: '=',
+            KeyQ: 'Q', KeyW: 'W', KeyE: 'E', KeyR: 'R', KeyT: 'T', KeyY: 'Y', KeyU: 'U', KeyI: 'I', KeyO: 'O', KeyP: 'P',
+            BracketLeft: '[', BracketRight: ']', Backslash: '\\',
+            KeyA: 'A', KeyS: 'S', KeyD: 'D', KeyF: 'F', KeyG: 'G', KeyH: 'H', KeyJ: 'J', KeyK: 'K', KeyL: 'L', Semicolon: ';', Quote: "'",
+            KeyZ: 'Z', KeyX: 'X', KeyC: 'C', KeyV: 'V', KeyB: 'B', KeyN: 'N', KeyM: 'M', Comma: ',', Period: '.', Slash: '/',
+            Space: 'Space'
+        };
 
-        // Left-hand keys use ShiftRight, Right-hand keys use ShiftLeft
         const LEFT_HAND_CODES = new Set([
             'Backquote', 'Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5',
             'KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT',
@@ -1208,59 +1520,181 @@
             'KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB'
         ]);
 
+        const FINGER_INFO = {
+            'l-pinky': { en: 'Left Pinky', bn: 'বাম কনিষ্ঠা (Left Pinky)', color: 'var(--f-l-pinky)' },
+            'l-ring': { en: 'Left Ring', bn: 'বাম অনামিকা (Left Ring)', color: 'var(--f-l-ring)' },
+            'l-middle': { en: 'Left Middle', bn: 'বাম মধ্যমা (Left Middle)', color: 'var(--f-l-middle)' },
+            'l-index': { en: 'Left Index', bn: 'বাম তর্জনী (Left Index)', color: 'var(--f-l-index)' },
+            'thumb': { en: 'Thumbs', bn: 'বৃদ্ধাঙ্গুলি (Thumbs)', color: 'var(--f-thumb)' },
+            'r-index': { en: 'Right Index', bn: 'ডান তর্জনী (Right Index)', color: 'var(--f-r-index)' },
+            'r-middle': { en: 'Right Middle', bn: 'ডান মধ্যমা (Right Middle)', color: 'var(--f-r-middle)' },
+            'r-ring': { en: 'Right Ring', bn: 'ডান অনামিকা (Right Ring)', color: 'var(--f-r-ring)' },
+            'r-pinky': { en: 'Right Pinky', bn: 'ডান কনিষ্ঠা (Right Pinky)', color: 'var(--f-r-pinky)' }
+        };
+
+        // Build reverse lookup: char -> { code, shift } for active layout
+        function buildCharLookup(layoutKey) {
+            const lookup = {};
+            const map = LAYOUTS[layoutKey].map;
+            for (const [code, pair] of Object.entries(map)) {
+                if (pair[0] && !lookup[pair[0]]) lookup[pair[0]] = { code, shift: false };
+                if (pair[1] && !lookup[pair[1]]) lookup[pair[1]] = { code, shift: true };
+            }
+            return lookup;
+        }
+
         /* ==========================================================================
-           3. WEB AUDIO API MECHANICAL SOUND SYNTHESIZER
+           2. AUTHENTIC ENGLISH & BANGLA CONTENT BANKS
+           ========================================================================== */
+        const EN_WORDS = [
+            "the", "be", "to", "of", "and", "a", "in", "that", "have", "it", "for", "not", "on", "with", "he", "as",
+            "you", "do", "at", "this", "but", "his", "by", "from", "they", "we", "say", "her", "she", "or", "an",
+            "will", "my", "one", "all", "would", "there", "their", "what", "so", "up", "out", "if", "about", "who",
+            "get", "which", "go", "me", "when", "make", "can", "like", "time", "no", "just", "him", "know", "take",
+            "system", "program", "design", "modern", "speed", "keyboard", "precision", "focus", "future", "create",
+            "energy", "matrix", "stream", "signal", "logic", "memory", "screen", "window", "render", "engine", "build",
+            "fast", "clean", "sharp", "fluid", "motion", "rhythm", "smooth", "steady", "bright", "digital", "neural"
+        ];
+
+        const EN_QUOTES = [
+            "The only way to do great work is to love what you do. Stay focused and keep building.",
+            "Simplicity is prerequisite for reliability. Good design is as little design as possible.",
+            "Speed is a byproduct of accuracy. When your fingers know the path, rhythm naturally follows.",
+            "Precision beats power, and timing beats speed. Master the fundamentals before chasing records."
+        ];
+
+        const EN_CODE = [
+            "const netWpm = Math.max(0, Math.round((correctChars / 5) / elapsedMins));",
+            "function debounce(fn, ms) { let id; return (...a) => { clearTimeout(id); id = setTimeout(() => fn(...a), ms); }; }",
+            "const scores = [84, 92, 105, 98].filter(n => n >= 90).reduce((a, b) => a + b, 0);",
+            "if (event.code === 'Space' && !state.isFinished) { event.preventDefault(); }"
+        ];
+
+        // 100% Verified Bangla words & sentences (every character exists in both Probhat & Bijoy maps)
+        const BN_WORDS = [
+            "বাংলা", "দেশ", "আমার", "সোনার", "মানুষ", "কাজ", "সময়", "জীবন", "আলো", "নদী",
+            "আকাশ", "বাতাস", "সবুজ", "মাটি", "ফুল", "পাখি", "বই", "কলম", "খাতা", "শিক্ষা",
+            "জ্ঞান", "বিজ্ঞান", "প্রযুক্তি", "কম্পিউটার", "কিবোর্ড", "গতি", "সঠিক", "অনুশীলন", "সফলতা", "লক্ষ্য",
+            "সুন্দর", "নতুন", "দিন", "রাত", "সকাল", "সন্ধ্যা", "বৃষ্টি", "মেঘ", "সূর্য", "চাঁদ",
+            "তারা", "পাহাড়", "সাগর", "মাঠ", "পথ", "ঘর", "বাড়ি", "শহর", "গ্রাম", "বন্ধু",
+            "পরিবার", "ভালোবাসা", "শান্তি", "আনন্দ", "স্বপ্ন", "আশা", "শক্তি", "সাহস", "সত্য", "ন্যায়"
+        ];
+
+        const BN_SENTENCES = [
+            "আমার সোনার বাংলা আমি তোমায় ভালোবাসি।",
+            "নিয়মিত অনুশীলন করলে বাংলা টাইপিং গতি দ্রুত বৃদ্ধি পায়।",
+            "সঠিক আঙুল ব্যবহার করে টাইপ করলে ভুল অনেক কম হয়।",
+            "আধুনিক প্রযুক্তির যুগে দ্রুত ও নির্ভুল টাইপিং একটি গুরুত্বপূর্ণ দক্ষতা।",
+            "সকালের মিষ্টি রোদ আর সবুজ প্রকৃতি মনকে প্রশান্ত করে।",
+            "ধৈর্য ও পরিশ্রম মানুষকে তার কাঙ্ক্ষিত লক্ষ্যে পৌঁছে দেয়।"
+        ];
+
+        const BN_PARAGRAPHS = [
+            "বাংলা আমাদের মাতৃভাষা। ডিজিটাল যুগে বাংলায় দ্রুত ও নির্ভুলভাবে লেখার দক্ষতা অত্যন্ত প্রয়োজনীয়। প্রতিদিন মাত্র পনেরো মিনিট মনোযোগ দিয়ে অনুশীলন করলে আপনার টাইপিং গতি ও নির্ভুলতা উভয়ই চমৎকারভাবে উন্নত হবে।",
+            "কম্পিউটার কিবোর্ডে না তাকিয়ে টাইপ করার পদ্ধতিকে টাচ টাইপিং বলে। এর মাধ্যমে চোখের ওপর চাপ কমে এবং কাজের গতি বহুগুণ বেড়ে যায়। শুরুতে গতির চেয়ে নির্ভুলতার ওপর বেশি গুরুত্ব দেওয়া উচিত।"
+        ];
+
+        function generatePracticeText(lang, modeType, modeVal, contentType) {
+            const isBn = LAYOUTS[lang].isBangla;
+            const targetWordCount = modeType === 'words' ? modeVal : 75;
+
+            if (modeType === 'quotes') {
+                const bank = isBn ? BN_SENTENCES : EN_QUOTES;
+                return [...bank].sort(() => Math.random() - 0.5).slice(0, 3).join(' ');
+            }
+
+            if (isBn) {
+                if (contentType === 'punct') {
+                    return [...BN_SENTENCES].sort(() => Math.random() - 0.5).join(' ');
+                }
+                if (contentType === 'code') {
+                    return [...BN_PARAGRAPHS].sort(() => Math.random() - 0.5).join(' ');
+                }
+                const arr = [];
+                for (let i = 0; i < targetWordCount; i++) {
+                    arr.push(BN_WORDS[Math.floor(Math.random() * BN_WORDS.length)]);
+                }
+                return arr.join(' ');
+            } else {
+                if (contentType === 'code') {
+                    return [...EN_CODE].sort(() => Math.random() - 0.5).join(' ');
+                }
+                if (contentType === 'punct') {
+                    const punct = [',', '.', '!', '?', ';'];
+                    const arr = [];
+                    for (let i = 0; i < targetWordCount; i++) {
+                        let w = EN_WORDS[Math.floor(Math.random() * EN_WORDS.length)];
+                        if (i === 0 || Math.random() < 0.18) w = w[0].toUpperCase() + w.slice(1);
+                        if (Math.random() < 0.12) w = String(Math.floor(Math.random() * 999) + 1);
+                        else if (Math.random() < 0.22) w += punct[Math.floor(Math.random() * punct.length)];
+                        arr.push(w);
+                    }
+                    return arr.join(' ');
+                }
+                const arr = [];
+                for (let i = 0; i < targetWordCount; i++) {
+                    arr.push(EN_WORDS[Math.floor(Math.random() * EN_WORDS.length)]);
+                }
+                return arr.join(' ');
+            }
+        }
+
+        /* ==========================================================================
+           3. WEB AUDIO API MECHANICAL KEYBOARD SYNTHESIZER
            ========================================================================== */
         let audioCtx = null;
         let soundEnabled = true;
 
         function initAudio() {
             if (!audioCtx) {
-                const AudioContext = window.AudioContext || window.webkitAudioContext;
-                if (AudioContext) audioCtx = new AudioContext();
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
             }
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
         }
 
-        function playKeySound(isCorrect) {
+        function playMechSound(type) {
             if (!soundEnabled) return;
             initAudio();
             if (!audioCtx) return;
 
             const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
 
-            if (isCorrect) {
-                // Crisp mechanical tactile click
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(950 + Math.random() * 180, now);
-                osc.frequency.exponentialRampToValueAtTime(180, now + 0.028);
-
-                gain.gain.setValueAtTime(0.14, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
-
+            if (type === 'space') {
+                // Deeper Spacebar Thock
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.exponentialRampToValueAtTime(65, now + 0.045);
+                gain.gain.setValueAtTime(0.22, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
                 osc.start(now);
-                osc.stop(now + 0.032);
-            } else {
-                // Low muted error thud
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
+                osc.stop(now + 0.055);
+            } else if (type === 'error') {
+                // Subtle Error Buzz
                 osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(150, now);
-                osc.frequency.exponentialRampToValueAtTime(65, now + 0.08);
-
-                gain.gain.setValueAtTime(0.16, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
-
+                osc.frequency.setValueAtTime(140, now);
+                osc.frequency.exponentialRampToValueAtTime(75, now + 0.075);
+                gain.gain.setValueAtTime(0.14, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
                 osc.start(now);
-                osc.stop(now + 0.09);
+                osc.stop(now + 0.085);
+            } else {
+                // Crisp Tactile Switch Click
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(980 + Math.random() * 180, now);
+                osc.frequency.exponentialRampToValueAtTime(210, now + 0.024);
+                gain.gain.setValueAtTime(0.13, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.03);
             }
         }
 
@@ -1268,8 +1702,12 @@
            4. APPLICATION STATE & DOM REFERENCES
            ========================================================================== */
         const state = {
-            duration: 30,
-            mode: 'words',
+            lang: 'en',
+            modeType: 'time',   // 'time' | 'words' | 'quotes'
+            modeVal: 30,        // 15,30,60,120 or 25,50,100
+            contentType: 'standard',
+            charLookup: buildCharLookup('en'),
+
             text: '',
             charSpans: [],
             currentIndex: 0,
@@ -1279,19 +1717,18 @@
             timerInterval: null,
             timeLeft: 30,
 
-            // 100% Accurate Keystroke Counters
             totalKeystrokes: 0,
             correctKeystrokes: 0,
             errorKeystrokes: 0,
             errorsThisSecond: 0,
-
-            // Second-by-second timeline for Canvas Chart
-            history: []
+            streak: 0,
+            maxStreak: 0,
+            missedChars: {},    // char -> count
+            history: [],        // { sec, wpm, raw, errors }
+            tabPressedAt: 0
         };
 
         const els = {
-            workspace: document.getElementById('test-workspace'),
-            resultsPanel: document.getElementById('results-panel'),
             textContainer: document.getElementById('text-container'),
             typingContent: document.getElementById('typing-content'),
             caret: document.getElementById('typing-caret'),
@@ -1301,16 +1738,29 @@
 
             hudWpm: document.getElementById('hud-wpm'),
             hudAcc: document.getElementById('hud-acc'),
+            hudTimeLabel: document.getElementById('hud-time-label'),
             hudTime: document.getElementById('hud-time'),
-            hudErr: document.getElementById('hud-err'),
+            hudStreak: document.getElementById('hud-streak'),
+            sparkCanvas: document.getElementById('sparkline-canvas'),
 
+            guideBar: document.getElementById('next-key-guide'),
+            guideLabel: document.getElementById('guide-label'),
+            guideChar: document.getElementById('guide-char'),
+            guideKeysWrap: document.getElementById('guide-keys-wrap'),
+            guideFingerDot: document.getElementById('guide-finger-dot'),
+            guideFingerText: document.getElementById('guide-finger-text'),
+
+            modalBackdrop: document.getElementById('results-modal-backdrop'),
             resSubtitle: document.getElementById('res-subtitle'),
             resWpm: document.getElementById('res-wpm'),
             resAcc: document.getElementById('res-acc'),
             resRaw: document.getElementById('res-raw'),
+            resConsistency: document.getElementById('res-consistency'),
             resPb: document.getElementById('res-pb'),
+            resStreak: document.getElementById('res-streak'),
             resChars: document.getElementById('res-chars'),
             pbBadge: document.getElementById('pb-badge'),
+            weakKeysList: document.getElementById('weak-keys-list'),
             chartCanvas: document.getElementById('results-chart'),
             chartTooltip: document.getElementById('chart-tooltip')
         };
@@ -1318,35 +1768,181 @@
         let caretIdleTimeout = null;
 
         /* ==========================================================================
-           5. CORE ENGINE: INIT, RENDER, CARET, KEYBOARD GUIDE
+           5. RENDER KEYBOARD LEGENDS, NEXT KEY GUIDE & CARET
+           ========================================================================== */
+        function renderKeyboardLegends() {
+            const layout = LAYOUTS[state.lang];
+            els.keyboard.classList.toggle('lang-bn', layout.isBangla);
+
+            els.keyboard.querySelectorAll('.key:not(.special-key)').forEach(keyEl => {
+                const code = keyEl.dataset.code;
+                const pair = layout.map[code];
+                const enLbl = PHYSICAL_LABEL[code] || '';
+                if (!pair) return;
+
+                if (layout.isBangla) {
+                    keyEl.innerHTML = `
+                        <span class="en-corner">${enLbl}</span>
+                        <span class="shift-corner">${pair[1] || ''}</span>
+                        <span class="main-label">${pair[0] || ''}</span>
+                    `;
+                } else {
+                    const isLetter = code.startsWith('Key');
+                    keyEl.innerHTML = isLetter
+                        ? `<span class="main-label" style="margin-top:0;">${pair[1]}</span>`
+                        : `<span class="en-corner">${pair[1]}</span><span class="main-label">${pair[0]}</span>`;
+                }
+            });
+        }
+
+        function updateContentButtonsForLang() {
+            const isBn = LAYOUTS[state.lang].isBangla;
+            const btns = document.querySelectorAll('#content-group .pill-btn');
+            if (isBn) {
+                btns[0].textContent = 'সাধারণ শব্দ';
+                btns[1].textContent = 'বাংলা বাক্য';
+                btns[2].textContent = 'অনুচ্ছেদ';
+            } else {
+                btns[0].textContent = 'Standard';
+                btns[1].textContent = 'Punct & Caps';
+                btns[2].textContent = 'Code & Num';
+            }
+        }
+
+        function updateModeValueButtons() {
+            const group = document.getElementById('mode-value-group');
+            if (state.modeType === 'time') {
+                group.style.display = 'inline-flex';
+                group.innerHTML = `
+                    <button class="pill-btn ${state.modeVal === 15 ? 'active' : ''}" data-val="15">15s</button>
+                    <button class="pill-btn ${state.modeVal === 30 ? 'active' : ''}" data-val="30">30s</button>
+                    <button class="pill-btn ${state.modeVal === 60 ? 'active' : ''}" data-val="60">60s</button>
+                    <button class="pill-btn ${state.modeVal === 120 ? 'active' : ''}" data-val="120">120s</button>
+                `;
+            } else if (state.modeType === 'words') {
+                group.style.display = 'inline-flex';
+                group.innerHTML = `
+                    <button class="pill-btn ${state.modeVal === 25 ? 'active' : ''}" data-val="25">25</button>
+                    <button class="pill-btn ${state.modeVal === 50 ? 'active' : ''}" data-val="50">50</button>
+                    <button class="pill-btn ${state.modeVal === 100 ? 'active' : ''}" data-val="100">100</button>
+                `;
+            } else {
+                group.style.display = 'none';
+            }
+        }
+
+        function updateNextKeyGuide() {
+            document.querySelectorAll('.key.next-key, .key.next-shift').forEach(k => {
+                k.classList.remove('next-key', 'next-shift');
+            });
+
+            if (state.isFinished || state.currentIndex >= state.text.length) return;
+
+            const ch = state.text[state.currentIndex];
+            const isBn = LAYOUTS[state.lang].isBangla;
+            const info = state.charLookup[ch];
+
+            // Display target character nicely
+            let displayChar = ch;
+            if (ch === ' ') displayChar = 'Space';
+            else if (ch === '্') displayChar = '্ (হসন্ত)';
+
+            els.guideLabel.textContent = isBn ? 'লক্ষ্য অক্ষর' : 'NEXT KEY';
+            els.guideChar.textContent = displayChar;
+
+            if (!info) {
+                els.guideKeysWrap.innerHTML = `<span>${isBn ? 'টাইপ করুন' : 'Type'}</span> <span class="guide-keycap">${displayChar}</span>`;
+                return;
+            }
+
+            // Highlight physical key on visual keyboard
+            const keyEl = els.keyboard.querySelector(`.key[data-code="${info.code}"]`);
+            if (keyEl) keyEl.classList.add('next-key');
+
+            const physName = PHYSICAL_LABEL[info.code] || info.code;
+            let shiftHtml = '';
+            if (info.shift) {
+                const shiftCode = LEFT_HAND_CODES.has(info.code) ? 'ShiftRight' : 'ShiftLeft';
+                const shiftEl = els.keyboard.querySelector(`.key[data-code="${shiftCode}"]`);
+                if (shiftEl) shiftEl.classList.add('next-shift');
+                shiftHtml = `<span class="guide-keycap shift-cap">Shift</span><span>+</span>`;
+            }
+
+            const verb = isBn ? 'চাপুন' : 'Press';
+            els.guideKeysWrap.innerHTML = `<span>${verb}</span> ${shiftHtml}<span class="guide-keycap">${physName}</span>`;
+
+            // Finger badge
+            const fingerKey = keyEl ? keyEl.dataset.finger : 'thumb';
+            const fInfo = FINGER_INFO[fingerKey] || FINGER_INFO['thumb'];
+            els.guideFingerDot.style.background = fInfo.color;
+            els.guideFingerText.textContent = isBn ? fInfo.bn : fInfo.en;
+        }
+
+        function updateCaretPosition() {
+            const targetSpan = state.charSpans[state.currentIndex];
+            if (!targetSpan) return;
+
+            els.caret.style.left = targetSpan.offsetLeft + 'px';
+            els.caret.style.top = (targetSpan.offsetTop + 8) + 'px';
+
+            const lineHeight = 48;
+            const currentLine = Math.floor(targetSpan.offsetTop / lineHeight);
+            if (currentLine >= 2) {
+                els.typingContent.style.transform = `translateY(-${(currentLine - 1) * lineHeight}px)`;
+            } else {
+                els.typingContent.style.transform = 'translateY(0px)';
+            }
+        }
+
+        function flashKey(code, isCorrect) {
+            const keyEl = els.keyboard.querySelector(`.key[data-code="${code}"]`);
+            if (!keyEl) return;
+            keyEl.classList.add('pressed');
+            if (isCorrect !== null) {
+                const cls = isCorrect ? 'key-correct' : 'key-wrong';
+                keyEl.classList.add(cls);
+                setTimeout(() => keyEl.classList.remove(cls), 180);
+            }
+        }
+
+        /* ==========================================================================
+           6. TEST LIFECYCLE, METRICS & SPARKLINE
            ========================================================================== */
         function resetTest(keepSameText = false) {
             clearInterval(state.timerInterval);
             state.isRunning = false;
             state.isFinished = false;
             state.startTime = null;
-            state.timeLeft = state.duration;
+            state.timeLeft = state.modeType === 'time' ? state.modeVal : 0;
             state.currentIndex = 0;
             state.totalKeystrokes = 0;
             state.correctKeystrokes = 0;
             state.errorKeystrokes = 0;
             state.errorsThisSecond = 0;
+            state.streak = 0;
+            state.maxStreak = 0;
+            state.missedChars = {};
             state.history = [];
 
             if (!keepSameText || !state.text) {
-                state.text = generateText(state.mode);
+                state.text = generatePracticeText(state.lang, state.modeType, state.modeVal, state.contentType);
             }
 
-            // Show workspace, hide results
-            els.workspace.classList.remove('hidden');
-            els.resultsPanel.classList.remove('visible');
+            els.modalBackdrop.classList.remove('visible');
             els.startBadge.classList.remove('hidden');
+            els.typingContent.classList.toggle('lang-bn', LAYOUTS[state.lang].isBangla);
 
             // Reset HUD
             els.hudWpm.textContent = '0';
             els.hudAcc.textContent = '100%';
-            els.hudTime.textContent = state.duration + 's';
-            els.hudErr.textContent = '0';
+            els.hudStreak.textContent = '0';
+            if (state.modeType === 'time') {
+                els.hudTimeLabel.textContent = 'Time Left';
+                els.hudTime.textContent = state.modeVal + 's';
+            } else {
+                els.hudTimeLabel.textContent = 'Progress';
+                els.hudTime.textContent = `0/${state.text.split(' ').length}`;
+            }
 
             // Render text spans
             els.textContainer.innerHTML = '';
@@ -1363,101 +1959,97 @@
             }
             els.textContainer.appendChild(frag);
 
-            // Position caret & highlight first key
+            drawSparkline();
             requestAnimationFrame(() => {
                 updateCaretPosition();
-                highlightNextKey();
+                updateNextKeyGuide();
             });
         }
 
-        function updateCaretPosition() {
-            const targetSpan = state.charSpans[state.currentIndex];
-            if (!targetSpan) return;
-
-            const left = targetSpan.offsetLeft;
-            const top = targetSpan.offsetTop;
-
-            els.caret.style.left = left + 'px';
-            els.caret.style.top = (top + 7) + 'px';
-
-            // Auto-scroll lines smoothly so active line stays in the top/middle row
-            const lineHeight = 46;
-            const currentLine = Math.floor(top / lineHeight);
-            if (currentLine >= 2) {
-                const shiftY = (currentLine - 1) * lineHeight;
-                els.typingContent.style.transform = `translateY(-${shiftY}px)`;
-            } else {
-                els.typingContent.style.transform = 'translateY(0px)';
-            }
-        }
-
-        function highlightNextKey() {
-            // Clear previous guide highlights
-            document.querySelectorAll('.key.next-key, .key.next-shift').forEach(k => {
-                k.classList.remove('next-key', 'next-shift');
-            });
-
-            if (state.isFinished || state.currentIndex >= state.text.length) return;
-
-            const expectedChar = state.text[state.currentIndex];
-            const mapping = CHAR_TO_KEY[expectedChar];
-            if (!mapping) return;
-
-            const keyEl = els.keyboard.querySelector(`.key[data-code="${mapping.code}"]`);
-            if (keyEl) keyEl.classList.add('next-key');
-
-            if (mapping.shift) {
-                const shiftCode = LEFT_HAND_CODES.has(mapping.code) ? 'ShiftRight' : 'ShiftLeft';
-                const shiftEl = els.keyboard.querySelector(`.key[data-code="${shiftCode}"]`);
-                if (shiftEl) shiftEl.classList.add('next-shift');
-            }
-        }
-
-        function flashKey(code, isCorrect) {
-            const keyEl = els.keyboard.querySelector(`.key[data-code="${code}"]`);
-            if (!keyEl) return;
-
-            keyEl.classList.add('pressed');
-            if (isCorrect !== null) {
-                const cls = isCorrect ? 'key-correct' : 'key-wrong';
-                keyEl.classList.add(cls);
-                setTimeout(() => keyEl.classList.remove(cls), 180);
-            }
-        }
-
-        /* ==========================================================================
-           6. ACCURATE TIMER & WPM CALCULATIONS
-           ========================================================================== */
-        function getCorrectCharsInBuffer() {
-            let count = 0;
+        function getCorrectInBuffer() {
+            let c = 0;
             for (let i = 0; i < state.currentIndex; i++) {
-                if (state.charSpans[i].classList.contains('correct')) {
-                    count++;
-                }
+                if (state.charSpans[i].classList.contains('correct')) c++;
             }
-            return count;
+            return c;
         }
 
         function calculateMetrics() {
-            if (!state.startTime) return { netWpm: 0, rawWpm: 0, accuracy: 100 };
-            const elapsedMs = Math.max(100, performance.now() - state.startTime);
+            if (!state.startTime) return { netWpm: 0, rawWpm: 0, accuracy: 100, consistency: 100 };
+            const elapsedMs = Math.max(150, performance.now() - state.startTime);
             const elapsedMins = elapsedMs / 60000;
 
-            const correctInBuffer = getCorrectCharsInBuffer();
-            const netWpm = Math.max(0, Math.round((correctInBuffer / 5) / elapsedMins));
+            const correctChars = getCorrectInBuffer();
+            const netWpm = Math.max(0, Math.round((correctChars / 5) / elapsedMins));
             const rawWpm = Math.round((state.totalKeystrokes / 5) / elapsedMins);
             const accuracy = state.totalKeystrokes > 0
                 ? Math.round((state.correctKeystrokes / state.totalKeystrokes) * 100)
                 : 100;
 
-            return { netWpm, rawWpm, accuracy };
+            // Consistency = 100 - Coefficient of Variation of per-second WPM
+            let consistency = 100;
+            if (state.history.length >= 2) {
+                const wpms = state.history.map(h => h.wpm);
+                const mean = wpms.reduce((a, b) => a + b, 0) / wpms.length;
+                if (mean > 0) {
+                    const variance = wpms.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / wpms.length;
+                    const stdDev = Math.sqrt(variance);
+                    const cv = (stdDev / mean) * 100;
+                    consistency = Math.max(0, Math.min(100, Math.round(100 - cv)));
+                }
+            }
+
+            return { netWpm, rawWpm, accuracy, consistency };
         }
 
         function updateLiveHUD() {
             const { netWpm, accuracy } = calculateMetrics();
             els.hudWpm.textContent = netWpm;
             els.hudAcc.textContent = accuracy + '%';
-            els.hudErr.textContent = state.errorKeystrokes;
+            els.hudStreak.textContent = state.streak;
+
+            if (state.modeType !== 'time') {
+                const wordsTyped = state.text.slice(0, state.currentIndex).trim().split(/\s+/).filter(Boolean).length;
+                const totalWords = state.text.trim().split(/\s+/).length;
+                els.hudTime.textContent = `${wordsTyped}/${totalWords}`;
+            }
+        }
+
+        function drawSparkline() {
+            const canvas = els.sparkCanvas;
+            const dpr = window.devicePixelRatio || 1;
+            const w = canvas.clientWidth || 160;
+            const h = canvas.clientHeight || 36;
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+            ctx.clearRect(0, 0, w, h);
+
+            if (state.history.length < 2) {
+                ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+                ctx.beginPath();
+                ctx.moveTo(0, h / 2);
+                ctx.lineTo(w, h / 2);
+                ctx.stroke();
+                return;
+            }
+
+            const vals = state.history.map(d => d.wpm);
+            const max = Math.max(30, ...vals) * 1.1;
+            const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim();
+
+            ctx.beginPath();
+            vals.forEach((v, i) => {
+                const x = (i / (vals.length - 1)) * w;
+                const y = h - 4 - (v / max) * (h - 8);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.strokeStyle = accent;
+            ctx.lineWidth = 2;
+            ctx.lineJoin = 'round';
+            ctx.stroke();
         }
 
         function startTimer() {
@@ -1465,25 +2057,20 @@
             state.startTime = performance.now();
             els.startBadge.classList.add('hidden');
 
-            let elapsedSeconds = 0;
+            let elapsedSec = 0;
             state.timerInterval = setInterval(() => {
-                elapsedSeconds++;
-                state.timeLeft = Math.max(0, state.duration - elapsedSeconds);
-                els.hudTime.textContent = state.timeLeft + 's';
-
+                elapsedSec++;
                 const { netWpm, rawWpm } = calculateMetrics();
-                state.history.push({
-                    sec: elapsedSeconds,
-                    wpm: netWpm,
-                    raw: rawWpm,
-                    errors: state.errorsThisSecond
-                });
+                state.history.push({ sec: elapsedSec, wpm: netWpm, raw: rawWpm, errors: state.errorsThisSecond });
                 state.errorsThisSecond = 0;
 
+                drawSparkline();
                 updateLiveHUD();
 
-                if (state.timeLeft <= 0) {
-                    finishTest();
+                if (state.modeType === 'time') {
+                    state.timeLeft = Math.max(0, state.modeVal - elapsedSec);
+                    els.hudTime.textContent = state.timeLeft + 's';
+                    if (state.timeLeft <= 0) finishTest();
                 }
             }, 1000);
         }
@@ -1493,75 +2080,79 @@
             state.isRunning = false;
             state.isFinished = true;
 
-            const { netWpm, rawWpm, accuracy } = calculateMetrics();
+            const { netWpm, rawWpm, accuracy, consistency } = calculateMetrics();
 
-            // Save & Check Personal Best per duration
-            const pbKey = `typemaster_pb_${state.duration}s`;
+            // Separate Personal Best per language + modeType
+            const pbKey = `tm_studio_pb_${state.lang}_${state.modeType}_${state.modeVal}`;
             const prevPb = parseInt(localStorage.getItem(pbKey) || '0', 10);
             const isNewPb = netWpm > prevPb && netWpm > 0;
             const bestWpm = isNewPb ? netWpm : prevPb;
-            if (isNewPb) {
-                localStorage.setItem(pbKey, String(netWpm));
-            }
+            if (isNewPb) localStorage.setItem(pbKey, String(netWpm));
 
-            // Populate Results UI
-            const modeNames = {
-                words: 'Common English Words',
-                punctuation: 'Punctuation & Numbers',
-                quotes: 'Quotes',
-                code: 'Programming Code'
-            };
-            els.resSubtitle.textContent = `${state.duration}s • ${modeNames[state.mode]}`;
+            els.resSubtitle.textContent = `${LAYOUTS[state.lang].name} • ${state.modeType === 'time' ? state.modeVal + 's' : state.modeType}`;
             els.resWpm.textContent = netWpm;
             els.resAcc.textContent = accuracy + '%';
             els.resRaw.textContent = rawWpm;
+            els.resConsistency.textContent = consistency + '%';
             els.resPb.textContent = bestWpm + ' WPM';
+            els.resStreak.textContent = state.maxStreak;
             els.resChars.textContent = `${state.correctKeystrokes} / ${state.errorKeystrokes} / ${state.totalKeystrokes}`;
+            els.pbBadge.classList.toggle('visible', isNewPb);
 
-            if (isNewPb) {
-                els.pbBadge.classList.add('visible');
+            // Render Weak / Missed Keys
+            const sortedWeak = Object.entries(state.missedChars)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 7);
+
+            if (sortedWeak.length === 0) {
+                els.weakKeysList.innerHTML = `<span style="font-size:0.82rem;color:var(--accent-emerald);font-weight:700;">Flawless! Zero missed keys.</span>`;
             } else {
-                els.pbBadge.classList.remove('visible');
+                els.weakKeysList.innerHTML = sortedWeak.map(([ch, cnt]) => {
+                    const label = ch === ' ' ? 'Space' : ch;
+                    return `<span class="weak-chip">${label} <span class="count">×${cnt}</span></span>`;
+                }).join('');
             }
 
-            // Switch views
-            els.workspace.classList.add('hidden');
-            els.resultsPanel.classList.add('visible');
-
-            // Render Canvas Chart
+            els.modalBackdrop.classList.add('visible');
             requestAnimationFrame(() => drawResultsChart());
         }
 
         /* ==========================================================================
-           7. KEYBOARD EVENT LISTENERS
+           7. BUILT-IN VIRTUAL BANGLA + ENGLISH KEYDOWN ENGINE
            ========================================================================== */
         window.addEventListener('keydown', (e) => {
-            // Caps Lock detection
             if (e.getModifierState) {
                 els.capsWarning.classList.toggle('visible', e.getModifierState('CapsLock'));
             }
 
-            // Quick Restart on Escape
+            // Quick Restart: Esc OR Tab then Enter
             if (e.key === 'Escape') {
                 e.preventDefault();
                 resetTest(false);
                 return;
             }
-
-            // Ignore if results screen is showing
-            if (state.isFinished) return;
-
-            // Prevent default scrolling on Space or Tab
-            if (e.code === 'Space' || e.code === 'Tab') {
+            if (e.key === 'Tab') {
                 e.preventDefault();
+                state.tabPressedAt = Date.now();
+                flashKey('Tab', null);
+                return;
+            }
+            if (e.key === 'Enter' && Date.now() - state.tabPressedAt < 1200) {
+                e.preventDefault();
+                resetTest(false);
+                return;
             }
 
-            // Ignore modifier-only keys or browser shortcuts (Ctrl+R, etc.)
+            if (state.isFinished) return;
+
+            if (e.code === 'Space') e.preventDefault();
+
             if (e.ctrlKey || e.metaKey || e.altKey) {
                 flashKey(e.code, null);
                 return;
             }
-            if (['Shift', 'CapsLock', 'Control', 'Alt', 'Meta', 'Tab', 'Enter'].includes(e.key)) {
+
+            if (['Shift', 'CapsLock', 'Control', 'Alt', 'Meta', 'Enter'].includes(e.key)) {
                 flashKey(e.code, null);
                 return;
             }
@@ -1576,45 +2167,62 @@
                     const prevSpan = state.charSpans[state.currentIndex];
                     prevSpan.classList.remove('correct', 'incorrect');
                     prevSpan.classList.add('current');
-                    playKeySound(true);
+                    playMechSound('click');
                     updateCaretPosition();
-                    highlightNextKey();
+                    updateNextKeyGuide();
                     updateLiveHUD();
                 }
                 return;
             }
 
-            // Only process printable single characters
-            if (e.key.length !== 1) return;
+            // Determine typed character:
+            // 1) If Bangla layout is active & user pressed a mapped physical key (or already typed direct Bangla Unicode)
+            let typedChar = null;
+            const layout = LAYOUTS[state.lang];
 
-            // Start timer strictly on the VERY FIRST character keypress
-            if (!state.isRunning) {
-                startTimer();
+            if (layout.isBangla) {
+                // Direct Bangla Unicode IME support
+                if (/[\u0980-\u09FF]/.test(e.key)) {
+                    typedChar = e.key;
+                } else if (layout.map[e.code]) {
+                    typedChar = e.shiftKey ? layout.map[e.code][1] : layout.map[e.code][0];
+                }
+            } else {
+                if (e.key.length === 1) typedChar = e.key;
             }
 
-            // Caret solid while actively typing
+            if (!typedChar) return;
+            e.preventDefault();
+
+            // Start timer strictly on first valid character
+            if (!state.isRunning) startTimer();
+
             els.caret.classList.add('typing');
             clearTimeout(caretIdleTimeout);
             caretIdleTimeout = setTimeout(() => els.caret.classList.remove('typing'), 400);
 
             const expectedChar = state.text[state.currentIndex];
-            const isCorrect = e.key === expectedChar;
+            const isCorrect = typedChar === expectedChar;
 
             state.totalKeystrokes++;
             if (isCorrect) {
                 state.correctKeystrokes++;
+                state.streak++;
+                if (state.streak > state.maxStreak) state.maxStreak = state.streak;
                 state.charSpans[state.currentIndex].classList.add('correct');
+                playMechSound(e.code === 'Space' ? 'space' : 'click');
             } else {
                 state.errorKeystrokes++;
                 state.errorsThisSecond++;
+                state.streak = 0;
+                state.missedChars[expectedChar] = (state.missedChars[expectedChar] || 0) + 1;
                 state.charSpans[state.currentIndex].classList.add('incorrect');
+                playMechSound('error');
             }
 
+            flashKey(e.code, isCorrect);
             state.charSpans[state.currentIndex].classList.remove('current');
             state.currentIndex++;
-
-            playKeySound(isCorrect);
-            flashKey(e.code, isCorrect);
 
             if (state.currentIndex >= state.text.length) {
                 finishTest();
@@ -1623,7 +2231,7 @@
 
             state.charSpans[state.currentIndex].classList.add('current');
             updateCaretPosition();
-            highlightNextKey();
+            updateNextKeyGuide();
             updateLiveHUD();
         });
 
@@ -1635,13 +2243,14 @@
         window.addEventListener('resize', () => {
             if (!state.isFinished) {
                 updateCaretPosition();
+                drawSparkline();
             } else {
                 drawResultsChart();
             }
         });
 
         /* ==========================================================================
-           8. INTERACTIVE HTML5 CANVAS PERFORMANCE CHART
+           8. INTERACTIVE HTML5 CANVAS TELEMETRY CHART
            ========================================================================== */
         let chartPoints = [];
 
@@ -1656,161 +2265,182 @@
             canvas.height = height * dpr;
             const ctx = canvas.getContext('2d');
             ctx.scale(dpr, dpr);
-
             ctx.clearRect(0, 0, width, height);
 
             const data = state.history.length > 0
                 ? state.history
-                : [{ sec: 1, wpm: parseInt(els.resWpm.textContent, 10) || 0, errors: state.errorKeystrokes }];
+                : [{ sec: 1, wpm: parseInt(els.resWpm.textContent, 10) || 0, raw: parseInt(els.resRaw.textContent, 10) || 0, errors: state.errorKeystrokes }];
 
-            const pad = { top: 20, right: 20, bottom: 30, left: 42 };
+            const pad = { top: 18, right: 18, bottom: 28, left: 40 };
             const plotW = width - pad.left - pad.right;
             const plotH = height - pad.top - pad.bottom;
 
-            const maxWpm = Math.max(40, ...data.map(d => d.wpm)) * 1.15;
+            const maxVal = Math.max(40, ...data.map(d => Math.max(d.wpm, d.raw))) * 1.15;
+            const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim();
+            const textSec = getComputedStyle(document.documentElement).getPropertyValue('--text-secondary').trim();
 
-            // Grid lines & Y-axis labels
-            ctx.strokeStyle = 'rgba(240, 246, 252, 0.07)';
-            ctx.fillStyle = '#8b949e';
+            // Grid
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+            ctx.fillStyle = textSec;
             ctx.font = '11px "JetBrains Mono", monospace';
             ctx.textAlign = 'right';
             ctx.textBaseline = 'middle';
 
-            const steps = 4;
-            for (let i = 0; i <= steps; i++) {
-                const yVal = Math.round((maxWpm / steps) * (steps - i));
-                const y = pad.top + (plotH / steps) * i;
+            for (let i = 0; i <= 4; i++) {
+                const yVal = Math.round((maxVal / 4) * (4 - i));
+                const y = pad.top + (plotH / 4) * i;
                 ctx.beginPath();
                 ctx.moveTo(pad.left, y);
                 ctx.lineTo(width - pad.right, y);
                 ctx.stroke();
-                ctx.fillText(yVal, pad.left - 10, y);
+                ctx.fillText(yVal, pad.left - 8, y);
             }
 
-            // Compute coordinates
             chartPoints = data.map((d, idx) => {
-                const x = data.length === 1
-                    ? pad.left + plotW / 2
-                    : pad.left + (idx / (data.length - 1)) * plotW;
-                const y = pad.top + plotH - (d.wpm / maxWpm) * plotH;
-                return { x, y, ...d };
+                const x = data.length === 1 ? pad.left + plotW / 2 : pad.left + (idx / (data.length - 1)) * plotW;
+                const y = pad.top + plotH - (d.wpm / maxVal) * plotH;
+                const yRaw = pad.top + plotH - (d.raw / maxVal) * plotH;
+                return { x, y, yRaw, ...d };
             });
 
             // X-axis labels
             ctx.textAlign = 'center';
             ctx.textBaseline = 'top';
-            const labelStep = Math.max(1, Math.ceil(data.length / 8));
+            const step = Math.max(1, Math.ceil(data.length / 8));
             chartPoints.forEach((pt, idx) => {
-                if (idx % labelStep === 0 || idx === chartPoints.length - 1) {
-                    ctx.fillText(pt.sec + 's', pt.x, height - pad.bottom + 10);
+                if (idx % step === 0 || idx === chartPoints.length - 1) {
+                    ctx.fillText(pt.sec + 's', pt.x, height - pad.bottom + 8);
                 }
             });
 
-            // Gradient Fill under WPM curve
             if (chartPoints.length > 1) {
-                const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
-                grad.addColorStop(0, 'rgba(6, 182, 212, 0.32)');
-                grad.addColorStop(1, 'rgba(6, 182, 212, 0.0)');
-
+                // Raw WPM Dashed Line
+                ctx.save();
+                ctx.setLineDash([5, 4]);
                 ctx.beginPath();
-                ctx.moveTo(chartPoints[0].x, pad.top + plotH);
-                chartPoints.forEach(pt => ctx.lineTo(pt.x, pt.y));
-                ctx.lineTo(chartPoints[chartPoints.length - 1].x, pad.top + plotH);
-                ctx.closePath();
-                ctx.fillStyle = grad;
-                ctx.fill();
+                ctx.moveTo(chartPoints[0].x, chartPoints[0].yRaw);
+                chartPoints.forEach(pt => ctx.lineTo(pt.x, pt.yRaw));
+                ctx.strokeStyle = textSec;
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+                ctx.restore();
 
-                // Main WPM Line
+                // Net WPM Solid Line
                 ctx.beginPath();
                 ctx.moveTo(chartPoints[0].x, chartPoints[0].y);
                 chartPoints.forEach(pt => ctx.lineTo(pt.x, pt.y));
-                ctx.strokeStyle = '#06b6d4';
+                ctx.strokeStyle = accent;
                 ctx.lineWidth = 2.5;
                 ctx.lineJoin = 'round';
                 ctx.stroke();
             }
 
-            // Error Markers & Data Dots
+            // Error Markers
             chartPoints.forEach(pt => {
                 if (pt.errors > 0) {
                     ctx.beginPath();
-                    ctx.arc(pt.x, pt.y, 5, 0, Math.PI * 2);
+                    ctx.arc(pt.x, pt.y, 4.5, 0, Math.PI * 2);
                     ctx.fillStyle = '#ef4444';
-                    ctx.fill();
-                    ctx.strokeStyle = '#0d1117';
-                    ctx.lineWidth = 1.5;
-                    ctx.stroke();
-                } else if (chartPoints.length <= 35) {
-                    ctx.beginPath();
-                    ctx.arc(pt.x, pt.y, 2.5, 0, Math.PI * 2);
-                    ctx.fillStyle = '#06b6d4';
                     ctx.fill();
                 }
             });
         }
 
-        // Interactive Canvas Hover Tooltip
         els.chartCanvas.addEventListener('mousemove', (e) => {
-            if (chartPoints.length === 0) return;
+            if (!chartPoints.length) return;
             const rect = els.chartCanvas.getBoundingClientRect();
-            const mouseX = e.clientX - rect.left;
-
+            const mx = e.clientX - rect.left;
             let closest = chartPoints[0];
-            let minDist = Math.abs(mouseX - closest.x);
+            let minDist = Math.abs(mx - closest.x);
             for (const pt of chartPoints) {
-                const d = Math.abs(mouseX - pt.x);
-                if (d < minDist) {
-                    minDist = d;
-                    closest = pt;
-                }
+                const d = Math.abs(mx - pt.x);
+                if (d < minDist) { minDist = d; closest = pt; }
             }
-
-            if (minDist < 30) {
+            if (minDist < 28) {
                 els.chartTooltip.style.opacity = '1';
-                els.chartTooltip.style.left = Math.min(rect.width - 130, Math.max(10, closest.x + 12)) + 'px';
-                els.chartTooltip.style.top = Math.max(10, closest.y - 45) + 'px';
+                els.chartTooltip.style.left = Math.min(rect.width - 135, Math.max(8, closest.x + 10)) + 'px';
+                els.chartTooltip.style.top = Math.max(8, closest.y - 46) + 'px';
                 els.chartTooltip.innerHTML = `
-                    <div style="color:#8b949e;margin-bottom:2px;">Second ${closest.sec}s</div>
-                    <div style="color:#06b6d4;">WPM: <strong>${closest.wpm}</strong></div>
-                    <div style="color:#ef4444;">Errors: <strong>${closest.errors}</strong></div>
+                    <div style="color:var(--text-secondary);">Sec ${closest.sec}s</div>
+                    <div style="color:var(--accent-primary);">Net: <strong>${closest.wpm}</strong> | Raw: ${closest.raw}</div>
+                    <div style="color:var(--accent-coral);">Errors: <strong>${closest.errors}</strong></div>
                 `;
             } else {
                 els.chartTooltip.style.opacity = '0';
             }
         });
 
-        els.chartCanvas.addEventListener('mouseleave', () => {
-            els.chartTooltip.style.opacity = '0';
-        });
+        els.chartCanvas.addEventListener('mouseleave', () => els.chartTooltip.style.opacity = '0');
 
         /* ==========================================================================
-           9. UI BUTTON CONTROLS
+           9. TOOLBAR & MODAL EVENT HANDLERS
            ========================================================================== */
-        document.querySelectorAll('#time-modes .pill-btn').forEach(btn => {
+        document.querySelectorAll('#lang-switcher .pill-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                document.querySelectorAll('#time-modes .pill-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('#lang-switcher .pill-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
-                state.duration = parseInt(btn.dataset.time, 10);
+                state.lang = btn.dataset.lang;
+                state.charLookup = buildCharLookup(state.lang);
+                btn.blur();
+                renderKeyboardLegends();
+                updateContentButtonsForLang();
+                resetTest(false);
+            });
+        });
+
+        document.querySelectorAll('#theme-switcher .pill-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#theme-switcher .pill-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.documentElement.setAttribute('data-theme', btn.dataset.theme);
+                btn.blur();
+                drawSparkline();
+            });
+        });
+
+        document.querySelectorAll('#mode-type-group .pill-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#mode-type-group .pill-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                state.modeType = btn.dataset.type;
+                state.modeVal = state.modeType === 'time' ? 30 : 25;
+                btn.blur();
+                updateModeValueButtons();
+                resetTest(false);
+            });
+        });
+
+        document.getElementById('mode-value-group').addEventListener('click', (e) => {
+            const btn = e.target.closest('.pill-btn');
+            if (!btn) return;
+            document.querySelectorAll('#mode-value-group .pill-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.modeVal = parseInt(btn.dataset.val, 10);
+            btn.blur();
+            resetTest(false);
+        });
+
+        document.querySelectorAll('#content-group .pill-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#content-group .pill-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                state.contentType = btn.dataset.content;
                 btn.blur();
                 resetTest(false);
             });
         });
 
-        document.querySelectorAll('#content-modes .pill-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('#content-modes .pill-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                state.mode = btn.dataset.mode;
-                btn.blur();
-                resetTest(false);
-            });
+        document.getElementById('btn-guide').addEventListener('click', function () {
+            const active = this.classList.toggle('active');
+            els.guideBar.classList.toggle('hidden', !active);
+            this.blur();
         });
 
         document.getElementById('btn-sound').addEventListener('click', function () {
             soundEnabled = !soundEnabled;
             this.classList.toggle('active', soundEnabled);
             this.blur();
-            if (soundEnabled) playKeySound(true);
+            if (soundEnabled) playMechSound('click');
         });
 
         document.getElementById('btn-zones').addEventListener('click', function () {
@@ -1824,11 +2454,15 @@
             resetTest(false);
         });
 
-        document.getElementById('btn-play-again').addEventListener('click', () => resetTest(true));
-        document.getElementById('btn-next-test').addEventListener('click', () => resetTest(false));
+        document.getElementById('btn-modal-restart').addEventListener('click', () => resetTest(true));
+        document.getElementById('btn-modal-next').addEventListener('click', () => resetTest(false));
 
-        // Initialize on load
-        window.onload = () => resetTest(false);
+        // Boot Studio
+        window.onload = () => {
+            renderKeyboardLegends();
+            updateContentButtonsForLang();
+            resetTest(false);
+        };
     </script>
 </body>
 </html>
